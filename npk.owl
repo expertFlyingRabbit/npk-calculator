@@ -1,0 +1,1444 @@
+app"npk"{
+meta{
+owl:33
+description:"Fertilizer calculator with NPK label parsing, micronutrients, tank mix, target ppm, area rates and stock dilution."
+version:"1.0"
+license:"MIT"
+category:"tools"
+}
+title:tab=="help"?str.helpTitle:str.title
+back:tab=="help"
+onBack:tab="mix"
+edge:true
+icon:"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+    <rect width="256" height="256" rx="56" fill="#1A3324"/>
+    <ellipse cx="128" cy="206" rx="82" ry="20" fill="#0F1F16" fill-opacity="0.55"/>
+    <path d="M86 176c8-48 22-82 42-104 20 22 34 56 42 104-14 10-28 14-42 14s-28-4-42-14z" fill="#3DDC84"/>
+    <path d="M128 72c-8 18-18 44-26 76 8 4 17 6 26 6s18-2 26-6c-8-32-18-58-26-76z" fill="#6EF0A4"/>
+    <path d="M128 52c-6 0-14 8-18 24 6 4 12 6 18 6s12-2 18-6c-4-16-12-24-18-24z" fill="#9AF5C0"/>
+    <circle cx="72" cy="92" r="28" fill="#E0AF68"/>
+    <circle cx="72" cy="92" r="12" fill="#1A1B26"/>
+    <circle cx="184" cy="112" r="24" fill="#7AA2F7"/>
+    <circle cx="184" cy="112" r="10" fill="#1A1B26"/>
+    <circle cx="156" cy="58" r="20" fill="#F7768E"/>
+    <circle cx="156" cy="58" r="8" fill="#1A1B26"/>
+  </svg>"""
+strings{
+en{
+title:"NPK calculator"
+helpTitle:"about NPK"
+tabMix:"mix"
+tabTarget:"ppm"
+tabArea:"area"
+tabDilute:"stock"
+formula:"formula N–P–K %"
+productName:"fertilizer name / label"
+parseNpk:"read NPK"
+searchNpk:"search web"
+parsedNpk:"NPK values applied"
+parseMissing:"no N–P–K triple found"
+searching:"searching product composition…"
+searchFound:"composition found on the web"
+searchMissing:"composition not found; enter it from the label"
+parseInvalid:"NPK values must be between 0 and 100%"
+nLabel:"N %"
+pLabel:"P₂O₅ %"
+kLabel:"K₂O %"
+micronutrients:"micronutrients · % on label"
+microTrace:"micronutrients are listed as trace elements"
+microResults:"micronutrients"
+editMicros:"edit"
+doneEditingMicros:"done"
+boron:"B"
+copper:"Cu"
+iron:"Fe"
+manganese:"Mn"
+molybdenum:"Mo"
+zinc:"Zn"
+presets:"presets"
+custom:"custom"
+volume:"tank volume"
+liters:"L"
+dose:"dose"
+gl:"g/L"
+mixDoseHint:"Example default only; product labels and crop targets vary."
+grams:"fertilizer"
+gUnit:"g"
+resultPpm:"in solution"
+ppmN:"N"
+ppmP:"P₂O₅"
+ppmK:"K₂O"
+elemental:"elemental"
+ppmPe:"P"
+ppmKe:"K"
+total:"labeled sum"
+ppm:"ppm"
+ecApprox:"≈ EC"
+ecUnit:"mS/cm"
+ecHint:"rough estimate; 700 ppm scale; source water excluded"
+targetPpm:"target nutrient ppm"
+targetPpmHint:"Dose uses the selected label percentage. Set a crop-specific target, then check all nutrients: unbalanced formulas can add much more of the others."
+targetMissing:"This fertilizer has 0% of the selected nutrient."
+needDose:"needed dose"
+needGrams:"for this tank"
+area:"area"
+m2:"m²"
+ha:"ha"
+rate:"rate"
+gm2:"g/m²"
+kgha:"kg/ha"
+waterRate:"solution per area"
+lPerM2:"L/m²"
+solutionTotal:"total solution"
+doseFromArea:"calculated concentration"
+productGuide:"fertilizer recommendation"
+searchGuide:"search web"
+guideDose:"recommended dose"
+saveGuide:"save reminder"
+guideSaved:"saved"
+guideEmpty:"Search the product online, verify its label, then save its recommended g/L here."
+guideNote:"Web guidance varies by crop and application method; verify the official label."
+guideInvalid:"Enter a product name and a positive g/L dose."
+clearGuide:"remove"
+perArea:"nutrients on area"
+kgUnit:"kg"
+stock:"stock solution"
+stockConc:"stock g/L"
+stockVol:"stock to take"
+waterToAdd:"water to add"
+dilutionInvalid:"use a positive volume and a dose no higher than stock strength"
+workVol:"working volume"
+workConc:"working g/L"
+ratio:"dilution"
+mlUnit:"ml"
+help:"help"
+helpBody:"Bag labels list N as elemental nitrogen, P as P₂O₅ and K as K₂O. Elemental P ≈ P₂O₅ × 0.436, K ≈ K₂O × 0.830. Dose: 1 g/L of an X% nutrient gives X×10 ppm of that nutrient. Micronutrients are entered as the percentages printed on the label. Enter a product name (for example, Yara Gelb or Athena PK) and tap search: the calculator looks up the composition on the web and applies it. Search results are not guaranteed; verify values against the official label. EC is only a rough estimate (700 ppm ≈ 1 mS/cm); a meter is better."
+tipMix:"enter formula and dose · get grams and ppm"
+tipTarget:"set a target N, P₂O₅ or K₂O ppm · get grams to dissolve"
+tipArea:"soil or garden · rate × area"
+tipDilute:"from concentrated stock to working strength"
+clear:"reset fields"
+invalid:"check the numbers"
+presetName:"preset name"
+presetSave:"save"
+presetCancel:"cancel"
+}
+ru{
+title:"калькулятор НПК"
+helpTitle:"про НПК"
+tabMix:"раствор"
+tabTarget:"ppm"
+tabArea:"площадь"
+tabDilute:"маточный"
+formula:"формула N–P–K %"
+productName:"название / этикетка удобрения"
+parseNpk:"разобрать НПК"
+searchNpk:"найти в интернете"
+parsedNpk:"НПК подставлены"
+parseMissing:"тройка Н–P–K не найдена"
+searching:"ищем состав удобрения…"
+searchFound:"состав найден в интернете"
+searchMissing:"состав не найден; введите данные с этикетки"
+parseInvalid:"значения НПК должны быть от 0 до 100%"
+nLabel:"N %"
+pLabel:"P₂O₅ %"
+kLabel:"K₂O %"
+micronutrients:"микроэлементы · % по этикетке"
+microTrace:"микроэлементы указаны как следы"
+microResults:"микроэлементы"
+editMicros:"изменить"
+doneEditingMicros:"готово"
+boron:"B"
+copper:"Cu"
+iron:"Fe"
+manganese:"Mn"
+molybdenum:"Mo"
+zinc:"Zn"
+presets:"пресеты"
+custom:"свой"
+volume:"объём бака"
+liters:"л"
+dose:"доза"
+gl:"г/л"
+mixDoseHint:"Это лишь пример по умолчанию; нормы зависят от удобрения и культуры."
+grams:"удобрение"
+gUnit:"г"
+resultPpm:"в растворе"
+ppmN:"N"
+ppmP:"P₂O₅"
+ppmK:"K₂O"
+elemental:"элементные"
+ppmPe:"P"
+ppmKe:"K"
+total:"сумма по этикетке"
+ppm:"ppm"
+ecApprox:"≈ EC"
+ecUnit:"мСм/см"
+ecHint:"грубая оценка по шкале 700; EC воды не учтена"
+targetPpm:"целевой ppm элемента"
+targetPpmHint:"Доза рассчитана по выбранному проценту на этикетке. Задайте цель по культуре и проверьте остальные элементы: несбалансированная формула может дать их намного больше."
+targetMissing:"В этом удобрении выбранного элемента нет (0%)."
+needDose:"нужная доза"
+needGrams:"на этот бак"
+area:"площадь"
+m2:"м²"
+ha:"га"
+rate:"норма"
+gm2:"г/м²"
+kgha:"кг/га"
+waterRate:"раствор на площадь"
+lPerM2:"л/м²"
+solutionTotal:"общий объём раствора"
+doseFromArea:"расчётная концентрация"
+productGuide:"рекомендация по удобрению"
+searchGuide:"найти в интернете"
+guideDose:"норма, г/л"
+saveGuide:"сохранить напоминание"
+guideSaved:"сохранено"
+guideEmpty:"Найдите норму удобрения в интернете, проверьте этикетку и сохраните значение в г/л."
+guideNote:"Нормы зависят от культуры и способа внесения; проверьте официальную этикетку."
+guideInvalid:"Введите название удобрения и положительную норму в г/л."
+clearGuide:"удалить"
+perArea:"питательные на площадь"
+kgUnit:"кг"
+stock:"маточный раствор"
+stockConc:"маточный г/л"
+stockVol:"взять маточного"
+waterToAdd:"воды добавить"
+dilutionInvalid:"задайте положительный объём и дозу не выше концентрации маточного раствора"
+workVol:"рабочий объём"
+workConc:"рабочий г/л"
+ratio:"разведение"
+mlUnit:"мл"
+help:"справка"
+helpBody:"На этикетке N — элементарный азот, P — P₂O₅, K — K₂O. Элементный P ≈ P₂O₅ × 0,436, K ≈ K₂O × 0,830. Доза: 1 г/л вещества с X% даёт X×10 ppm этого питательного. Микроэлементы вводятся в процентах с этикетки. Введите название удобрения (например, Yara Gelb или Athena PK) и нажмите поиск: калькулятор найдёт состав в интернете и подставит его. Результат поиска не гарантирован; проверьте значения по официальной этикетке. EC — грубая оценка (700 ppm ≈ 1 мСм/см); лучше мерить прибором."
+tipMix:"формула и доза · граммы и ppm"
+tipTarget:"цель N, P₂O₅ или K₂O в ppm · расчёт граммов"
+tipArea:"почва или грядка · норма × площадь"
+tipDilute:"из маточного в рабочий раствор"
+clear:"сбросить"
+invalid:"проверьте числа"
+presetName:"название пресета"
+presetSave:"сохранить"
+presetCancel:"отмена"
+}
+}
+state tab="mix"persist
+state nTxt="20"persist
+state pTxt="20"persist
+state kTxt="20"persist
+state bTxt="0"persist
+state cuTxt="0"persist
+state feTxt="0"persist
+state mnTxt="0"persist
+state moTxt="0"persist
+state znTxt="0"persist
+state productNameTxt=""persist
+state parseStatus=""
+state microTraceFound=false persist
+state editingMicronutrients=false
+state searchQuery=null
+source webComposition=http(searchQuery==null?null:"https://html.duckduckgo.com/html/?q=${enc(searchQuery + " fertilizer composition NPK micronutrients")}")timeout 20s status
+on webComposition{
+if searchQuery!=null{
+if value!=null&&value.ok&&value.out!=null{
+let text=upper(value.out)
+let formula=match(text,"(?:^|[^0-9])([0-9]+(?:[.,][0-9]+)?)\\s*[-/–—:]\\s*([0-9]+(?:[.,][0-9]+)?)\\s*[-/–—:]\\s*([0-9]+(?:[.,][0-9]+)?)")
+if formula==null{
+microTraceFound=false
+parseStatus="missing"
+}else{
+let pn=num(replace(formula[0],",","."),-1)
+let pp=num(replace(formula[1],",","."),-1)
+let pk=num(replace(formula[2],",","."),-1)
+if pn>=0&&pn<=100&&pp>=0&&pp<=100&&pk>=0&&pk<=100{
+nTxt="${pn}"
+pTxt="${pp}"
+kTxt="${pk}"
+let mb=match(text,"(?:BORON|[ (]B[ )])[^0-9]{0,25}([0-9]+(?:[.,][0-9]+)?)")
+let mcu=match(text,"(?:COPPER|[ (]CU[ )])[^0-9]{0,25}([0-9]+(?:[.,][0-9]+)?)")
+let mfe=match(text,"(?:IRON|[ (]FE[ )])[^0-9]{0,25}([0-9]+(?:[.,][0-9]+)?)")
+let mmn=match(text,"(?:MANGANESE|[ (]MN[ )])[^0-9]{0,25}([0-9]+(?:[.,][0-9]+)?)")
+let mimo=match(text,"(?:MOLYBDENUM|[ (]MO[ )])[^0-9]{0,25}([0-9]+(?:[.,][0-9]+)?)")
+let mzn=match(text,"(?:ZINC|[ (]ZN[ )])[^0-9]{0,25}([0-9]+(?:[.,][0-9]+)?)")
+let traceGlobal=match(text,"(?:TRACE ELEMENTS|MICRONUTRIENTS[^0-9]{0,100}TRACE|СЛЕДЫ|СЛЕДОВ)")
+let tb=match(text,"(?:BORON|[ (]B[ )])[^0-9]{0,80}(?:TRACE|TRACES|СЛЕД)")
+let tcu=match(text,"(?:COPPER|[ (]CU[ )])[^0-9]{0,80}(?:TRACE|TRACES|СЛЕД)")
+let tfe=match(text,"(?:IRON|[ (]FE[ )])[^0-9]{0,80}(?:TRACE|TRACES|СЛЕД)")
+let tmn=match(text,"(?:MANGANESE|[ (]MN[ )])[^0-9]{0,80}(?:TRACE|TRACES|СЛЕД)")
+let tmo=match(text,"(?:MOLYBDENUM|[ (]MO[ )])[^0-9]{0,80}(?:TRACE|TRACES|СЛЕД)")
+let tzn=match(text,"(?:ZINC|[ (]ZN[ )])[^0-9]{0,80}(?:TRACE|TRACES|СЛЕД)")
+bTxt=mb==null?(tb==null&&traceGlobal==null?"0":"trace"):replace(mb[0],",",".")
+cuTxt=mcu==null?(tcu==null&&traceGlobal==null?"0":"trace"):replace(mcu[0],",",".")
+feTxt=mfe==null?(tfe==null&&traceGlobal==null?"0":"trace"):replace(mfe[0],",",".")
+mnTxt=mmn==null?(tmn==null&&traceGlobal==null?"0":"trace"):replace(mmn[0],",",".")
+moTxt=mimo==null?(tmo==null&&traceGlobal==null?"0":"trace"):replace(mimo[0],",",".")
+znTxt=mzn==null?(tzn==null&&traceGlobal==null?"0":"trace"):replace(mzn[0],",",".")
+microTraceFound=traceGlobal!=null||tb!=null||tcu!=null||tfe!=null||tmn!=null||tmo!=null||tzn!=null
+preset="custom"
+parseStatus="search-ok"
+}else{
+parseStatus="invalid"
+}
+}
+}else{
+parseStatus="missing"
+}
+}
+}
+state preset="20-20-20"persist
+state presetList=[
+{id:"20-20-20",name:"20-20-20",n:20,p:20,k:20,b:0,cu:0,fe:0,mn:0,mo:0,zn:0},
+{id:"15-15-15",name:"15-15-15",n:15,p:15,k:15,b:0,cu:0,fe:0,mn:0,mo:0,zn:0},
+{id:"10-52-10",name:"10-52-10",n:10,p:52,k:10,b:0,cu:0,fe:0,mn:0,mo:0,zn:0}
+]persist
+state presetSchema=0 persist
+state presetNextId=1 persist
+state presetMenu=false
+state presetEdit=""
+state presetNameTxt=""
+state presetNTxt="20"
+state presetPTxt="20"
+state presetKTxt="20"
+state presetBTxt="0"
+state presetCuTxt="0"
+state presetFeTxt="0"
+state presetMnTxt="0"
+state presetMoTxt="0"
+state presetZnTxt="0"
+when presetSchema<2{
+let initialPresets=presetSchema==0?take(presetList,3):presetList
+if!contains(initialPresets.map(p=>p.id),preset){preset="custom"}
+presetList=initialPresets.map(p=>merge(p,{
+b:p.b??0,cu:p.cu??0,fe:p.fe??0,
+mn:p.mn??0,mo:p.mo??0,zn:p.zn??0
+}))
+presetSchema=2
+}
+state volTxt="10"persist
+state doseTxt="0.5"persist
+state doseSchema=0 persist
+when doseSchema<1{
+if doseTxt=="1"{doseTxt="0.5"}
+doseSchema=1
+}
+state targetElement="n"persist
+state targetTxt="100"persist
+state targetSchema=0 persist
+when targetSchema<1{
+targetElement="n"
+targetTxt="100"
+targetSchema=1
+}
+when targetElement!="n"&&targetElement!="p"&&targetElement!="k"{
+targetElement="n"
+}
+state areaMode="m2"persist
+state areaTxt="10"persist
+state rateMode="gm2"persist
+state rateTxt="20"persist
+state waterRateTxt=""persist
+state guideDoseTxt=""
+state savedGuideName=""persist
+state savedGuideDose=""persist
+state guideStatus=""
+state stockTxt="100"persist
+state workVolTxt="10"persist
+state workDoseTxt="1"persist
+let nPct=clamp(num(nTxt,0),0,100)
+let pPct=clamp(num(pTxt,0),0,100)
+let kPct=clamp(num(kTxt,0),0,100)
+let bPct=clamp(num(bTxt,0),0,100)
+let cuPct=clamp(num(cuTxt,0),0,100)
+let fePct=clamp(num(feTxt,0),0,100)
+let mnPct=clamp(num(mnTxt,0),0,100)
+let moPct=clamp(num(moTxt,0),0,100)
+let znPct=clamp(num(znTxt,0),0,100)
+let hasMicronutrients=bPct>0||cuPct>0||fePct>0||mnPct>0||moPct>0||znPct>0
+let vol=max(num(volTxt,0),0)
+let dose=max(num(doseTxt,0),0)
+let target=max(num(targetTxt,0),0)
+let area=max(num(areaTxt,0),0)
+let rate=max(num(rateTxt,0),0)
+let stock=max(num(stockTxt,0),0)
+let workVol=max(num(workVolTxt,0),0)
+let workDose=max(num(workDoseTxt,0),0)
+let ppmN=dose*nPct*10
+let ppmP=dose*pPct*10
+let ppmK=dose*kPct*10
+let ppmB=dose*bPct*10
+let ppmCu=dose*cuPct*10
+let ppmFe=dose*fePct*10
+let ppmMn=dose*mnPct*10
+let ppmMo=dose*moPct*10
+let ppmZn=dose*znPct*10
+let ppmPe=ppmP*0.4364
+let ppmKe=ppmK*0.8302
+let ppmSum=ppmN+ppmP+ppmK
+let grams=dose*vol
+let ec=ppmSum/700
+let targetPct=targetElement=="n"?nPct:targetElement=="p"?pPct:kPct
+let needDose=targetPct>0?target/(targetPct*10):null
+let needGrams=needDose!=null?needDose*vol:null
+let tPpmN=needDose!=null?needDose*nPct*10:null
+let tPpmP=needDose!=null?needDose*pPct*10:null
+let tPpmK=needDose!=null?needDose*kPct*10:null
+let tPpmB=needDose!=null?needDose*bPct*10:null
+let tPpmCu=needDose!=null?needDose*cuPct*10:null
+let tPpmFe=needDose!=null?needDose*fePct*10:null
+let tPpmMn=needDose!=null?needDose*mnPct*10:null
+let tPpmMo=needDose!=null?needDose*moPct*10:null
+let tPpmZn=needDose!=null?needDose*znPct*10:null
+let tPpmPe=tPpmP!=null?tPpmP*0.4364:null
+let tPpmKe=tPpmK!=null?tPpmK*0.8302:null
+let tSum=tPpmN!=null?tPpmN+tPpmP+tPpmK:null
+let tEc=tSum!=null?tSum/700:null
+let areaM2=areaMode=="ha"?area*10000:area
+let rateGm2=rateMode=="kgha"?rate/10:rate
+let fertG=rateGm2*areaM2
+let fertKg=fertG/1000
+let waterRate=max(num(waterRateTxt,0),0)
+let solutionLiters=areaM2*waterRate
+let areaDose=solutionLiters>0?fertG/solutionLiters:null
+let aN=fertG*nPct/100
+let aP=fertG*pPct/100
+let aK=fertG*kPct/100
+let aB=fertG*bPct/100
+let aCu=fertG*cuPct/100
+let aFe=fertG*fePct/100
+let aMn=fertG*mnPct/100
+let aMo=fertG*moPct/100
+let aZn=fertG*znPct/100
+let aPe=aP*0.4364
+let aKe=aK*0.8302
+let stockMl=stock>=workDose&&workVol>0&&workDose>0
+?workVol*workDose/stock*1000
+:null
+let waterMl=stockMl!=null?workVol*1000-stockMl:null
+let dilRatio=workDose>0&&stock>0?stock/workDose:null
+let dPpmN=workDose*nPct*10
+let dPpmP=workDose*pPct*10
+let dPpmK=workDose*kPct*10
+let dPpmB=workDose*bPct*10
+let dPpmCu=workDose*cuPct*10
+let dPpmFe=workDose*fePct*10
+let dPpmMn=workDose*mnPct*10
+let dPpmMo=workDose*moPct*10
+let dPpmZn=workDose*znPct*10
+component Tab(id,label){
+Box{
+weight:1
+padding:[0,8]
+radius:8*corners
+background:tab==id?accent:alpha(foreground,0.08)
+align:center
+onTap:{haptic("light");tab=id}
+Text{
+text:label
+style:small
+bold:true
+align:center
+color:tab==id?background:foreground
+}
+}
+}
+component TargetElement(id,label){
+Box{
+weight:1
+padding:[8,6]
+radius:8*corners
+background:targetElement==id?accent:alpha(foreground,0.08)
+align:center
+onTap:{haptic("light");targetElement=id}
+Text{
+text:label
+style:small
+bold:true
+align:center
+color:targetElement==id?background:foreground
+}
+}
+}
+component Field(label,key,unit){
+let shown=
+key=="n"?nTxt:
+key=="p"?pTxt:
+key=="k"?kTxt:
+key=="b"?bTxt:
+key=="cu"?cuTxt:
+key=="fe"?feTxt:
+key=="mn"?mnTxt:
+key=="mo"?moTxt:
+key=="zn"?znTxt:
+key=="vol"?volTxt:
+key=="dose"?doseTxt:
+key=="target"?targetTxt:
+key=="area"?areaTxt:
+key=="rate"?rateTxt:
+key=="waterRate"?waterRateTxt:
+key=="guideDose"?guideDoseTxt:
+key=="stock"?stockTxt:
+key=="workVol"?workVolTxt:
+key=="workDose"?workDoseTxt:""
+Column{
+gap:2
+weight:1
+Text{text:label;style:label;color:muted}
+Row{
+gap:4
+align:center
+Box{
+weight:1
+padding:[8,6]
+radius:8*corners
+background:alpha(foreground,0.08)
+Input{
+text:shown
+underline:false
+font:mono
+fontSize:16
+onChange:{
+if key=="n"{nTxt=value;preset="custom"}
+else if key=="p"{pTxt=value;preset="custom"}
+else if key=="k"{kTxt=value;preset="custom"}
+else if key=="b"{bTxt=value;preset="custom"}
+else if key=="cu"{cuTxt=value;preset="custom"}
+else if key=="fe"{feTxt=value;preset="custom"}
+else if key=="mn"{mnTxt=value;preset="custom"}
+else if key=="mo"{moTxt=value;preset="custom"}
+else if key=="zn"{znTxt=value;preset="custom"}
+else if key=="vol"{volTxt=value}
+else if key=="dose"{doseTxt=value}
+else if key=="target"{targetTxt=value}
+else if key=="area"{areaTxt=value}
+else if key=="rate"{rateTxt=value}
+else if key=="waterRate"{waterRateTxt=value}
+else if key=="guideDose"{guideDoseTxt=value}
+else if key=="stock"{stockTxt=value}
+else if key=="workVol"{workVolTxt=value}
+else if key=="workDose"{workDoseTxt=value}
+}
+}
+}
+Text{text:unit;style:small;color:muted}
+}
+}
+}
+component PresetField(label,key){
+let shown=
+key=="b"?presetBTxt:
+key=="cu"?presetCuTxt:
+key=="fe"?presetFeTxt:
+key=="mn"?presetMnTxt:
+key=="mo"?presetMoTxt:
+key=="zn"?presetZnTxt:"0"
+Column{
+gap:2
+weight:1
+Text{text:label;style:label;color:muted}
+Box{
+padding:[8,6]
+radius:8*corners
+background:alpha(foreground,0.08)
+Input{
+text:shown
+underline:false
+font:mono
+onChange:{
+if key=="b"{presetBTxt=value}
+else if key=="cu"{presetCuTxt=value}
+else if key=="fe"{presetFeTxt=value}
+else if key=="mn"{presetMnTxt=value}
+else if key=="mo"{presetMoTxt=value}
+else if key=="zn"{presetZnTxt=value}
+}
+}
+}
+}
+}
+component Chip(id,name,n,p,k,b,cu,fe,mn,mo,zn){
+let shown=name==null||name==""?id:name
+Row{
+gap:4
+Text{
+text:shown
+style:small
+bold:true
+align:center
+maxLines:1
+width:len(shown)*8+24
+padding:[0,7]
+radius:8*corners
+background:preset==id?accent:alpha(foreground,0.08)
+color:preset==id?background:foreground
+onTap:{
+haptic("light")
+nTxt="${n}"
+pTxt="${p}"
+kTxt="${k}"
+bTxt="${b ?? 0}"
+cuTxt="${cu ?? 0}"
+feTxt="${fe ?? 0}"
+mnTxt="${mn ?? 0}"
+moTxt="${mo ?? 0}"
+znTxt="${zn ?? 0}"
+preset=id
+}
+}
+Text{
+text:"✎"
+style:small
+align:center
+width:28
+padding:[0,4]
+radius:8*corners
+background:alpha(foreground,0.08)
+color:muted
+onTap:{
+haptic("light")
+presetEdit=id
+presetNameTxt=name==null?id:name
+presetNTxt="${n}"
+presetPTxt="${p}"
+presetKTxt="${k}"
+presetBTxt="${b ?? 0}"
+presetCuTxt="${cu ?? 0}"
+presetFeTxt="${fe ?? 0}"
+presetMnTxt="${mn ?? 0}"
+presetMoTxt="${mo ?? 0}"
+presetZnTxt="${zn ?? 0}"
+presetMenu=true
+}
+}
+}
+}
+component Stat(label,value,unit,tint=foreground){
+Column{
+gap:0
+weight:1
+Text{text:label;style:label;color:muted;align:center}
+Text{text:value;style:title;color:tint;align:center;fontSize:20}
+Text{text:unit;style:small;color:muted;align:center}
+}
+}
+let panelBg=alpha(foreground,0.06)
+let panelBorder=alpha(foreground,0.08)
+Column{
+fill:true
+gap:10
+padding:[12,8,12,0]
+Row{
+gap:6
+Tab{id:"mix";label:str.tabMix}
+Tab{id:"target";label:str.tabTarget}
+Tab{id:"area";label:str.tabArea}
+Tab{id:"dilute";label:str.tabDilute}
+}
+Column{
+weight:1
+scroll:true
+gap:12
+fill:width
+if tab=="help"{
+Column{
+gap:8;fill:width;padding:12;radius:12*corners
+background:panelBg;border:1;borderColor:panelBorder
+Text{text:str.helpBody;style:body}
+}
+}else{
+Column{
+gap:8;fill:width;padding:12;radius:12*corners
+background:panelBg;border:1;borderColor:panelBorder
+Row{
+Text{text:str.formula;style:muted;weight:1}
+Text{
+text:str.help
+style:small
+color:accent
+onTap:{haptic("light");tab="help"}
+}
+}
+Row{
+gap:6
+Box{
+weight:1
+padding:[8,6]
+radius:8*corners
+background:alpha(foreground,0.08)
+Input{
+text:productNameTxt
+placeholder:str.productName
+underline:false
+onChange:{productNameTxt=value;parseStatus="";searchQuery=null}
+}
+}
+Box{
+width:len(str.searchNpk)*9+28
+padding:[10,8]
+radius:8*corners
+background:alpha(accent,0.18)
+align:center
+onTap:{
+haptic("light")
+if trim(productNameTxt)==""{
+parseStatus="missing"
+}else{
+parseStatus="searching"
+microTraceFound=false
+searchQuery=trim(productNameTxt)
+}
+}
+Text{text:str.searchNpk;style:small;bold:true;align:center;color:accent}
+}
+Box{
+width:len(str.parseNpk)*9+28
+padding:[10,8]
+radius:8*corners
+background:accent
+align:center
+onTap:{
+haptic("light")
+let formula=match(productNameTxt,"(?:^|[^0-9])([0-9]+(?:[.,][0-9]+)?)\\s*[-/–—:]\\s*([0-9]+(?:[.,][0-9]+)?)\\s*[-/–—:]\\s*([0-9]+(?:[.,][0-9]+)?)")
+if formula==null{
+parseStatus="missing"
+}else{
+let pn=num(replace(formula[0],",","."),-1)
+let pp=num(replace(formula[1],",","."),-1)
+let pk=num(replace(formula[2],",","."),-1)
+if pn>=0&&pn<=100&&pp>=0&&pp<=100&&pk>=0&&pk<=100{
+nTxt="${pn}"
+pTxt="${pp}"
+kTxt="${pk}"
+preset="custom"
+parseStatus="ok"
+}else{
+parseStatus="invalid"
+}
+}
+}
+Text{text:str.parseNpk;style:small;bold:true;align:center;color:background}
+}
+}
+if parseStatus!=""{
+Text{
+text:parseStatus=="ok"?str.parsedNpk:parseStatus=="search-ok"?str.searchFound:parseStatus=="searching"?str.searching:parseStatus=="missing"?str.parseMissing:str.parseInvalid
+style:small
+color:parseStatus=="ok"||parseStatus=="search-ok"?green:parseStatus=="searching"?accent:orange
+}
+}
+Row{
+gap:8
+Field{label:str.nLabel;key:"n";unit:"%"}
+Field{label:str.pLabel;key:"p";unit:"%"}
+Field{label:str.kLabel;key:"k";unit:"%"}
+}
+Row{
+Text{text:str.micronutrients;style:label;color:muted;weight:1}
+Text{
+text:editingMicronutrients?str.doneEditingMicros:str.editMicros
+style:small
+color:accent
+onTap:{haptic("light");editingMicronutrients=!editingMicronutrients}
+}
+}
+if microTraceFound{
+Text{text:str.microTrace;style:small;color:orange}
+}
+if editingMicronutrients||bPct>0||cuPct>0||fePct>0||bTxt=="trace"||cuTxt=="trace"||feTxt=="trace"{
+Row{
+gap:8
+if editingMicronutrients||bPct>0||bTxt=="trace"{Field{label:str.boron;key:"b";unit:"%"}}
+if editingMicronutrients||cuPct>0||cuTxt=="trace"{Field{label:str.copper;key:"cu";unit:"%"}}
+if editingMicronutrients||fePct>0||feTxt=="trace"{Field{label:str.iron;key:"fe";unit:"%"}}
+}
+}
+if editingMicronutrients||mnPct>0||moPct>0||znPct>0||mnTxt=="trace"||moTxt=="trace"||znTxt=="trace"{
+Row{
+gap:8
+if editingMicronutrients||mnPct>0||mnTxt=="trace"{Field{label:str.manganese;key:"mn";unit:"%"}}
+if editingMicronutrients||moPct>0||moTxt=="trace"{Field{label:str.molybdenum;key:"mo";unit:"%"}}
+if editingMicronutrients||znPct>0||znTxt=="trace"{Field{label:str.zinc;key:"zn";unit:"%"}}
+}
+}
+Text{text:str.presets;style:label;color:muted}
+Flow{
+gap:6
+for pr in presetList{
+Chip{
+id:pr.id;name:pr.name;n:pr.n;p:pr.p;k:pr.k
+b:pr.b;cu:pr.cu;fe:pr.fe;mn:pr.mn;mo:pr.mo;zn:pr.zn
+}
+}
+Text{
+text:"+"
+style:small
+bold:true
+align:center
+width:28
+padding:[0,7]
+radius:8*corners
+background:alpha(foreground,0.08)
+color:accent
+visible:len(presetList)<10
+onTap:{
+haptic("light")
+presetEdit=""
+presetNameTxt=""
+presetNTxt=nTxt
+presetPTxt=pTxt
+presetKTxt=kTxt
+presetBTxt=bTxt
+presetCuTxt=cuTxt
+presetFeTxt=feTxt
+presetMnTxt=mnTxt
+presetMoTxt=moTxt
+presetZnTxt=znTxt
+presetMenu=true
+}
+}
+}
+Popup{
+visible:presetMenu
+onDismiss:presetMenu=false
+Column{
+gap:10
+width:280
+padding:14
+radius:12*corners
+background:surface
+border:1
+borderColor:panelBorder
+Text{text:str.presetName;style:label;color:muted}
+Box{
+padding:[8,6]
+radius:8*corners
+background:alpha(foreground,0.08)
+Input{
+text:presetNameTxt
+underline:false
+onChange:presetNameTxt=value
+}
+}
+Row{
+gap:8
+Column{
+gap:2
+weight:1
+Text{text:str.nLabel;style:label;color:muted}
+Box{
+padding:[8,6]
+radius:8*corners
+background:alpha(foreground,0.08)
+Input{
+text:presetNTxt
+underline:false
+font:mono
+onChange:presetNTxt=value
+}
+}
+}
+Column{
+gap:2
+weight:1
+Text{text:str.pLabel;style:label;color:muted}
+Box{
+padding:[8,6]
+radius:8*corners
+background:alpha(foreground,0.08)
+Input{
+text:presetPTxt
+underline:false
+font:mono
+onChange:presetPTxt=value
+}
+}
+}
+Column{
+gap:2
+weight:1
+Text{text:str.kLabel;style:label;color:muted}
+Box{
+padding:[8,6]
+radius:8*corners
+background:alpha(foreground,0.08)
+Input{
+text:presetKTxt
+underline:false
+font:mono
+onChange:presetKTxt=value
+}
+}
+}
+}
+Text{text:str.micronutrients;style:label;color:muted}
+Row{
+gap:8
+PresetField{label:str.boron;key:"b"}
+PresetField{label:str.copper;key:"cu"}
+PresetField{label:str.iron;key:"fe"}
+}
+Row{
+gap:8
+PresetField{label:str.manganese;key:"mn"}
+PresetField{label:str.molybdenum;key:"mo"}
+PresetField{label:str.zinc;key:"zn"}
+}
+Row{
+gap:8
+Box{
+weight:1
+padding:[10,8]
+radius:8*corners
+background:alpha(foreground,0.08)
+align:center
+onTap:{haptic("light");presetMenu=false}
+Text{text:str.presetCancel;style:small;bold:true;align:center}
+}
+Box{
+weight:1
+padding:[10,8]
+radius:8*corners
+background:accent
+align:center
+onTap:{
+haptic("light")
+let en=clamp(num(presetNTxt,0),0,100)
+let ep=clamp(num(presetPTxt,0),0,100)
+let ek=clamp(num(presetKTxt,0),0,100)
+let eb=clamp(num(presetBTxt,0),0,100)
+let ecu=clamp(num(presetCuTxt,0),0,100)
+let efe=clamp(num(presetFeTxt,0),0,100)
+let emn=clamp(num(presetMnTxt,0),0,100)
+let emo=clamp(num(presetMoTxt,0),0,100)
+let ezn=clamp(num(presetZnTxt,0),0,100)
+if presetEdit==""{
+if len(presetList)<10{
+let id="user-${presetNextId}"
+let ename=trim(presetNameTxt)==""?"${en}-${ep}-${ek}":trim(presetNameTxt)
+presetList=presetList+[{
+id:id,name:ename,n:en,p:ep,k:ek,
+b:eb,cu:ecu,fe:efe,mn:emn,mo:emo,zn:ezn
+}]
+presetNextId=presetNextId+1
+preset=id
+}
+}else{
+let ename=trim(presetNameTxt)==""?presetEdit:trim(presetNameTxt)
+presetList=presetList.map(p=>p.id==presetEdit
+?merge(p,{
+name:ename,n:en,p:ep,k:ek,
+b:eb,cu:ecu,fe:efe,mn:emn,mo:emo,zn:ezn
+})
+:p)
+preset=presetEdit
+}
+nTxt="${en}"
+pTxt="${ep}"
+kTxt="${ek}"
+bTxt="${eb}"
+cuTxt="${ecu}"
+feTxt="${efe}"
+mnTxt="${emn}"
+moTxt="${emo}"
+znTxt="${ezn}"
+presetMenu=false
+}
+Text{text:str.presetSave;style:small;bold:true;align:center;color:background}
+}
+}
+}
+}
+}
+if tab=="mix"{
+Text{text:str.tipMix;style:small;color:muted}
+Column{
+gap:8;fill:width;padding:12;radius:12*corners
+background:panelBg;border:1;borderColor:panelBorder
+Row{
+gap:8
+Field{label:str.volume;key:"vol";unit:str.liters}
+Field{label:str.dose;key:"dose";unit:str.gl}
+}
+Text{text:str.mixDoseHint;style:small;color:muted}
+}
+Column{
+gap:4;fill:width;padding:12;radius:12*corners
+background:panelBg;border:1;borderColor:panelBorder
+Text{text:str.grams;style:muted}
+Text{
+text:fmtNum(grams,grams>=100?0:2)
+style:huge
+color:accent
+}
+Text{text:str.gUnit;style:muted}
+}
+Column{
+gap:8;fill:width;padding:12;radius:12*corners
+background:panelBg;border:1;borderColor:panelBorder
+Text{text:str.resultPpm;style:muted}
+Row{
+gap:4
+Stat{label:str.ppmN;value:fmtNum(ppmN,0);unit:str.ppm;tint:green}
+Stat{label:str.ppmP;value:fmtNum(ppmP,0);unit:str.ppm;tint:accent}
+Stat{label:str.ppmK;value:fmtNum(ppmK,0);unit:str.ppm;tint:orange}
+}
+if hasMicronutrients{
+Text{text:str.microResults;style:label;color:muted}
+Row{
+gap:4
+if bPct>0{Stat{label:str.boron;value:fmtNum(ppmB,1);unit:str.ppm}}
+if cuPct>0{Stat{label:str.copper;value:fmtNum(ppmCu,1);unit:str.ppm}}
+if fePct>0{Stat{label:str.iron;value:fmtNum(ppmFe,1);unit:str.ppm}}
+}
+Row{
+gap:4
+if mnPct>0{Stat{label:str.manganese;value:fmtNum(ppmMn,1);unit:str.ppm}}
+if moPct>0{Stat{label:str.molybdenum;value:fmtNum(ppmMo,1);unit:str.ppm}}
+if znPct>0{Stat{label:str.zinc;value:fmtNum(ppmZn,1);unit:str.ppm}}
+}
+}
+Text{text:str.elemental;style:label;color:muted}
+Row{
+gap:4
+Stat{label:str.ppmPe;value:fmtNum(ppmPe,0);unit:str.ppm}
+Stat{label:str.ppmKe;value:fmtNum(ppmKe,0);unit:str.ppm}
+Stat{label:str.total;value:fmtNum(ppmSum,0);unit:str.ppm}
+}
+Row{
+align:center
+Text{text:str.ecApprox;style:muted;weight:1}
+Text{
+text:"${fmtNum(ec, 2)} ${str.ecUnit}"
+style:body
+bold:true
+color:accent
+}
+}
+Text{text:str.ecHint;style:small;color:muted}
+}
+}
+if tab=="target"{
+Text{text:str.tipTarget;style:small;color:muted}
+Column{
+gap:8;fill:width;padding:12;radius:12*corners
+background:panelBg;border:1;borderColor:panelBorder
+Row{
+gap:6
+TargetElement{id:"n";label:str.ppmN}
+TargetElement{id:"p";label:str.ppmP}
+TargetElement{id:"k";label:str.ppmK}
+}
+Row{
+gap:8
+Field{
+label:str.targetPpm
+key:"target"
+unit:str.ppm
+}
+Field{label:str.volume;key:"vol";unit:str.liters}
+}
+Text{text:str.targetPpmHint;style:small;color:muted}
+}
+if needDose==null{
+Column{
+gap:8;fill:width;padding:12;radius:12*corners
+background:panelBg;border:1;borderColor:panelBorder
+Text{text:str.targetMissing;style:body;color:orange}
+}
+}else{
+Column{
+gap:4;fill:width;padding:12;radius:12*corners
+background:panelBg;border:1;borderColor:panelBorder
+Text{text:str.needDose;style:muted}
+Text{
+text:"${fmtNum(needDose, 3)} ${str.gl}"
+style:title
+color:accent
+}
+Text{text:str.needGrams;style:muted}
+Text{
+text:"${fmtNum(needGrams, needGrams >= 100 ? 0 : 2)} ${str.gUnit}"
+style:huge
+color:green
+}
+}
+Column{
+gap:8;fill:width;padding:12;radius:12*corners
+background:panelBg;border:1;borderColor:panelBorder
+Text{text:str.resultPpm;style:muted}
+Row{
+gap:4
+Stat{label:str.ppmN;value:fmtNum(tPpmN,0);unit:str.ppm;tint:green}
+Stat{label:str.ppmP;value:fmtNum(tPpmP,0);unit:str.ppm;tint:accent}
+Stat{label:str.ppmK;value:fmtNum(tPpmK,0);unit:str.ppm;tint:orange}
+}
+Row{
+gap:4
+Stat{label:str.ppmPe;value:fmtNum(tPpmPe,0);unit:str.ppm}
+Stat{label:str.ppmKe;value:fmtNum(tPpmKe,0);unit:str.ppm}
+Stat{label:str.ecApprox;value:fmtNum(tEc,2);unit:str.ecUnit;tint:accent}
+}
+Text{text:str.ecHint;style:small;color:muted}
+if hasMicronutrients{
+Text{text:str.microResults;style:label;color:muted}
+Row{
+gap:4
+if bPct>0{Stat{label:str.boron;value:fmtNum(tPpmB,1);unit:str.ppm}}
+if cuPct>0{Stat{label:str.copper;value:fmtNum(tPpmCu,1);unit:str.ppm}}
+if fePct>0{Stat{label:str.iron;value:fmtNum(tPpmFe,1);unit:str.ppm}}
+}
+Row{
+gap:4
+if mnPct>0{Stat{label:str.manganese;value:fmtNum(tPpmMn,1);unit:str.ppm}}
+if moPct>0{Stat{label:str.molybdenum;value:fmtNum(tPpmMo,1);unit:str.ppm}}
+if znPct>0{Stat{label:str.zinc;value:fmtNum(tPpmZn,1);unit:str.ppm}}
+}
+}
+}
+}
+}
+if tab=="area"{
+Text{text:str.tipArea;style:small;color:muted}
+Column{
+gap:8;fill:width;padding:12;radius:12*corners
+background:panelBg;border:1;borderColor:panelBorder
+Text{text:str.area;style:label;color:muted}
+Row{
+gap:6
+Box{
+weight:1
+padding:[10,6]
+radius:8*corners
+background:areaMode=="m2"?accent:alpha(foreground,0.08)
+onTap:{
+haptic("light")
+if areaMode=="ha"{
+let value=num(areaTxt,null)
+if value!=null{areaTxt="${value * 10000}"}
+areaMode="m2"
+}
+}
+Text{
+text:str.m2
+style:small
+bold:true
+align:center
+color:areaMode=="m2"?background:foreground
+}
+}
+Box{
+weight:1
+padding:[10,6]
+radius:8*corners
+background:areaMode=="ha"?accent:alpha(foreground,0.08)
+onTap:{
+haptic("light")
+if areaMode=="m2"{
+let value=num(areaTxt,null)
+if value!=null{areaTxt="${value / 10000}"}
+areaMode="ha"
+}
+}
+Text{
+text:str.ha
+style:small
+bold:true
+align:center
+color:areaMode=="ha"?background:foreground
+}
+}
+}
+Row{
+Field{
+label:str.area
+key:"area"
+unit:areaMode=="ha"?str.ha:str.m2
+}
+}
+Row{
+Field{
+label:str.waterRate
+key:"waterRate"
+unit:str.lPerM2
+}
+}
+Text{text:str.rate;style:label;color:muted}
+Row{
+gap:6
+Box{
+weight:1
+padding:[10,6]
+radius:8*corners
+background:rateMode=="gm2"?accent:alpha(foreground,0.08)
+onTap:{
+haptic("light")
+if rateMode=="kgha"{
+let value=num(rateTxt,null)
+if value!=null{rateTxt="${value / 10}"}
+rateMode="gm2"
+}
+}
+Text{
+text:str.gm2
+style:small
+bold:true
+align:center
+color:rateMode=="gm2"?background:foreground
+}
+}
+Box{
+weight:1
+padding:[10,6]
+radius:8*corners
+background:rateMode=="kgha"?accent:alpha(foreground,0.08)
+onTap:{
+haptic("light")
+if rateMode=="gm2"{
+let value=num(rateTxt,null)
+if value!=null{rateTxt="${value * 10}"}
+rateMode="kgha"
+}
+}
+Text{
+text:str.kgha
+style:small
+bold:true
+align:center
+color:rateMode=="kgha"?background:foreground
+}
+}
+}
+Row{
+Field{
+label:str.rate
+key:"rate"
+unit:rateMode=="kgha"?str.kgha:str.gm2
+}
+}
+Column{
+gap:8;fill:width;padding:10;radius:10*corners
+background:alpha(foreground,0.04)
+Text{text:str.productGuide;style:label;color:muted}
+Row{
+gap:6
+Box{
+weight:1
+padding:[8,6]
+radius:8*corners
+background:alpha(foreground,0.08)
+Input{
+text:productNameTxt
+placeholder:str.productName
+underline:false
+onChange:{productNameTxt=value;guideStatus=""}
+}
+}
+Box{
+width:len(str.searchGuide)*9+28
+padding:[10,8]
+radius:8*corners
+background:alpha(accent,0.18)
+align:center
+onTap:{
+haptic("light")
+if trim(productNameTxt)==""{
+guideStatus="invalid"
+}else{
+url("https://html.duckduckgo.com/html/?q=${enc(productNameTxt + " fertilizer recommended dosage g/L")}")
+}
+}
+Text{text:str.searchGuide;style:small;bold:true;color:accent}
+}
+}
+Row{
+Field{
+label:str.guideDose
+key:"guideDose"
+unit:str.gl
+}
+}
+Row{
+gap:6
+Box{
+weight:1
+padding:[10,8]
+radius:8*corners
+background:accent
+align:center
+onTap:{
+haptic("light")
+let doseValue=num(guideDoseTxt,null)
+if trim(productNameTxt)==""||doseValue==null||doseValue<=0{
+guideStatus="invalid"
+}else{
+savedGuideName=trim(productNameTxt)
+savedGuideDose="${doseValue}"
+guideStatus="saved"
+}
+}
+Text{text:str.saveGuide;style:small;bold:true;color:background}
+}
+if savedGuideName!=""{
+Text{
+text:str.clearGuide
+style:small
+color:muted
+onTap:{savedGuideName="";savedGuideDose="";guideStatus=""}
+}
+}
+}
+if guideStatus=="invalid"{
+Text{text:str.guideInvalid;style:small;color:orange}
+}
+if guideStatus=="saved"{
+Text{text:str.guideSaved;style:small;color:green}
+}
+if savedGuideName==""{
+Text{text:str.guideEmpty;style:small;color:muted}
+}else{
+Text{
+text:"${savedGuideName}: ${savedGuideDose} ${str.gl}"
+style:body
+color:accent
+}
+Text{text:str.guideNote;style:small;color:muted}
+}
+}
+}
+Column{
+gap:4;fill:width;padding:12;radius:12*corners
+background:panelBg;border:1;borderColor:panelBorder
+Text{text:str.solutionTotal;style:muted}
+Text{
+text:"${fmtNum(solutionLiters, solutionLiters >= 100 ? 0 : 1)} ${str.liters}"
+style:huge
+color:accent
+}
+Text{
+text:"${str.doseFromArea}: ${areaDose == null ? "—" : "${fmtNum(areaDose, 2)} ${str.gl}"}"
+style:body
+color:muted
+}
+}
+Column{
+gap:4;fill:width;padding:12;radius:12*corners
+background:panelBg;border:1;borderColor:panelBorder
+Text{text:str.grams;style:muted}
+Text{
+text:fertKg>=1?fmtNum(fertKg,2):fmtNum(fertG,fertG>=100?0:1)
+style:huge
+color:accent
+}
+Text{
+text:fertKg>=1?str.kgUnit:str.gUnit
+style:muted
+}
+}
+Column{
+gap:8;fill:width;padding:12;radius:12*corners
+background:panelBg;border:1;borderColor:panelBorder
+Text{text:str.perArea;style:muted}
+Row{
+gap:4
+Stat{label:str.ppmN;value:fmtNum(aN,aN>=100?0:1);unit:str.gUnit;tint:green}
+Stat{label:str.ppmP;value:fmtNum(aP,aP>=100?0:1);unit:str.gUnit;tint:accent}
+Stat{label:str.ppmK;value:fmtNum(aK,aK>=100?0:1);unit:str.gUnit;tint:orange}
+}
+Row{
+gap:4
+Stat{label:str.ppmPe;value:fmtNum(aPe,aPe>=100?0:1);unit:str.gUnit}
+Stat{label:str.ppmKe;value:fmtNum(aKe,aKe>=100?0:1);unit:str.gUnit}
+Spacer{weight:1}
+}
+if hasMicronutrients{
+Text{text:str.microResults;style:label;color:muted}
+Row{
+gap:4
+if bPct>0{Stat{label:str.boron;value:fmtNum(aB,aB>=100?0:2);unit:str.gUnit}}
+if cuPct>0{Stat{label:str.copper;value:fmtNum(aCu,aCu>=100?0:2);unit:str.gUnit}}
+if fePct>0{Stat{label:str.iron;value:fmtNum(aFe,aFe>=100?0:2);unit:str.gUnit}}
+}
+Row{
+gap:4
+if mnPct>0{Stat{label:str.manganese;value:fmtNum(aMn,aMn>=100?0:2);unit:str.gUnit}}
+if moPct>0{Stat{label:str.molybdenum;value:fmtNum(aMo,aMo>=100?0:2);unit:str.gUnit}}
+if znPct>0{Stat{label:str.zinc;value:fmtNum(aZn,aZn>=100?0:2);unit:str.gUnit}}
+}
+}
+}
+}
+if tab=="dilute"{
+Text{text:str.tipDilute;style:small;color:muted}
+Column{
+gap:8;fill:width;padding:12;radius:12*corners
+background:panelBg;border:1;borderColor:panelBorder
+Text{text:str.stock;style:muted}
+Row{
+Field{label:str.stockConc;key:"stock";unit:str.gl}
+}
+Row{
+gap:8
+Field{label:str.workVol;key:"workVol";unit:str.liters}
+Field{label:str.workConc;key:"workDose";unit:str.gl}
+}
+}
+if stockMl==null{
+Column{
+gap:8;fill:width;padding:12;radius:12*corners
+background:panelBg;border:1;borderColor:panelBorder
+Text{text:str.dilutionInvalid;style:body;color:orange}
+}
+}else{
+Column{
+gap:4;fill:width;padding:12;radius:12*corners
+background:panelBg;border:1;borderColor:panelBorder
+Text{text:str.stockVol;style:muted}
+Text{
+text:stockMl>=1000
+?"${fmtNum(stockMl / 1000, 2)} ${str.liters}"
+:"${fmtNum(stockMl, stockMl >= 100 ? 0 : 1)} ${str.mlUnit}"
+style:huge
+color:accent
+}
+Text{text:"${str.waterToAdd}: ${waterMl >= 1000 ? "${fmtNum(waterMl / 1000, 2)} ${str.liters}" : "${fmtNum(waterMl, waterMl >= 100 ? 0 : 1)} ${str.mlUnit}"}";style:body;color:muted}
+if dilRatio!=null{
+Text{
+text:"${str.ratio} 1:${fmtNum(dilRatio, dilRatio >= 10 ? 0 : 1)}"
+style:body
+color:muted
+}
+}
+}
+Column{
+gap:8;fill:width;padding:12;radius:12*corners
+background:panelBg;border:1;borderColor:panelBorder
+Text{text:str.resultPpm;style:muted}
+Row{
+gap:4
+Stat{label:str.ppmN;value:fmtNum(dPpmN,0);unit:str.ppm;tint:green}
+Stat{label:str.ppmP;value:fmtNum(dPpmP,0);unit:str.ppm;tint:accent}
+Stat{label:str.ppmK;value:fmtNum(dPpmK,0);unit:str.ppm;tint:orange}
+}
+if hasMicronutrients{
+Text{text:str.microResults;style:label;color:muted}
+Row{
+gap:4
+if bPct>0{Stat{label:str.boron;value:fmtNum(dPpmB,1);unit:str.ppm}}
+if cuPct>0{Stat{label:str.copper;value:fmtNum(dPpmCu,1);unit:str.ppm}}
+if fePct>0{Stat{label:str.iron;value:fmtNum(dPpmFe,1);unit:str.ppm}}
+}
+Row{
+gap:4
+if mnPct>0{Stat{label:str.manganese;value:fmtNum(dPpmMn,1);unit:str.ppm}}
+if moPct>0{Stat{label:str.molybdenum;value:fmtNum(dPpmMo,1);unit:str.ppm}}
+if znPct>0{Stat{label:str.zinc;value:fmtNum(dPpmZn,1);unit:str.ppm}}
+}
+}
+}
+}
+}
+}
+Spacer{height:screenInset+8}
+}
+}
+}

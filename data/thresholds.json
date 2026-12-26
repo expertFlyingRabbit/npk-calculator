@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "units": "ppm (mg/L)",
+  "note": "Editable screening ranges, not universal toxicity limits. Starter values are approximate solution targets; verify against local labels, water analysis, measurement method and substrate. Soil extraction ppm is not interchangeable with solution ppm. Optional profiles.{hydro|coco|soil|custom}.stages overrides stages for the selected substrate.",
+  "profiles": {},
+  "stages": {
+    "seedling": {
+      "N": {"min": 40, "optMax": 80, "upper": 120, "warning": "Excess salts can burn young roots."},
+      "P": {"min": 20, "optMax": 40, "upper": 80, "warning": "Excess P can reduce availability of Fe and Zn."},
+      "K": {"min": 60, "optMax": 120, "upper": 200, "warning": "Excess K can interfere with Ca and Mg uptake."},
+      "Ca": {"min": 40, "optMax": 80, "upper": 160, "warning": "High Ca can contribute to Mg and K imbalance."},
+      "Mg": {"min": 15, "optMax": 35, "upper": 80, "warning": "High Mg can compete with Ca and K."},
+      "S": {"min": 20, "optMax": 50, "upper": 120, "warning": "Excess sulfate raises salinity."},
+      "Fe": {"min": 0.5, "optMax": 2, "upper": 5, "warning": "Excess Fe can cause leaf bronzing and nutrient lockout."},
+      "Mn": {"min": 0.1, "optMax": 0.5, "upper": 2, "warning": "Excess Mn can cause speckling and interfere with Fe."},
+      "Zn": {"min": 0.03, "optMax": 0.1, "upper": 0.5, "warning": "Excess Zn can induce Fe deficiency."},
+      "Cu": {"min": 0.02, "optMax": 0.05, "upper": 0.2, "warning": "Excess Cu can damage roots and suppress Fe uptake."},
+      "B": {"min": 0.1, "optMax": 0.4, "upper": 1, "warning": "The gap between B deficiency and toxicity is narrow."},
+      "Mo": {"min": 0.01, "optMax": 0.05, "upper": 0.2, "warning": "Excess Mo can disturb micronutrient balance."}
+    },
+    "veg": {
+      "N": {"min": 100, "optMax": 180, "upper": 250, "warning": "Excess N can cause very dark, curled growth and salt stress."},
+      "P": {"min": 25, "optMax": 50, "upper": 100, "warning": "Excess P can reduce availability of Fe and Zn."},
+      "K": {"min": 100, "optMax": 220, "upper": 320, "warning": "Excess K can interfere with Ca and Mg uptake."},
+      "Ca": {"min": 80, "optMax": 160, "upper": 240, "warning": "High Ca can contribute to Mg and K imbalance."},
+      "Mg": {"min": 30, "optMax": 70, "upper": 120, "warning": "High Mg can compete with Ca and K."},
+      "S": {"min": 40, "optMax": 100, "upper": 180, "warning": "Excess sulfate raises salinity."},
+      "Fe": {"min": 1, "optMax": 3, "upper": 6, "warning": "Excess Fe can cause leaf bronzing and nutrient lockout."},
+      "Mn": {"min": 0.2, "optMax": 1, "upper": 3, "warning": "Excess Mn can cause speckling and interfere with Fe."},
+      "Zn": {"min": 0.05, "optMax": 0.15, "upper": 0.6, "warning": "Excess Zn can induce Fe deficiency."},
+      "Cu": {"min": 0.02, "optMax": 0.1, "upper": 0.3, "warning": "Excess Cu can damage roots and suppress Fe uptake."},
+      "B": {"min": 0.2, "optMax": 0.6, "upper": 1.5, "warning": "The gap between B deficiency and toxicity is narrow."},
+      "Mo": {"min": 0.02, "optMax": 0.08, "upper": 0.3, "warning": "Excess Mo can disturb micronutrient balance."}
+    },
+    "flowering": {
+      "N": {"min": 70, "optMax": 150, "upper": 220, "warning": "Excess N can cause very dark, curled growth and salt stress."},
+      "P": {"min": 30, "optMax": 60, "upper": 120, "warning": "Excess P can reduce availability of Fe and Zn."},
+      "K": {"min": 120, "optMax": 250, "upper": 350, "warning": "Excess K can interfere with Ca and Mg uptake."},
+      "Ca": {"min": 80, "optMax": 160, "upper": 240, "warning": "High Ca can contribute to Mg and K imbalance."},
+      "Mg": {"min": 30, "optMax": 70, "upper": 120, "warning": "High Mg can compete with Ca and K."},
+      "S": {"min": 40, "optMax": 100, "upper": 180, "warning": "Excess sulfate raises salinity."},
+      "Fe": {"min": 1, "optMax": 3, "upper": 6, "warning": "Excess Fe can cause leaf bronzing and nutrient lockout."},
+      "Mn": {"min": 0.2, "optMax": 1, "upper": 3, "warning": "Excess Mn can cause speckling and interfere with Fe."},
+      "Zn": {"min": 0.05, "optMax": 0.15, "upper": 0.6, "warning": "Excess Zn can induce Fe deficiency."},
+      "Cu": {"min": 0.02, "optMax": 0.1, "upper": 0.3, "warning": "Excess Cu can damage roots and suppress Fe uptake."},
+      "B": {"min": 0.2, "optMax": 0.6, "upper": 1.5, "warning": "The gap between B deficiency and toxicity is narrow."},
+      "Mo": {"min": 0.02, "optMax": 0.08, "upper": 0.3, "warning": "Excess Mo can disturb micronutrient balance."}
+    }
+  },
+  "ratios": {
+    "N_K": {"min": 0.4, "max": 2.5, "warning": "Strong N:K imbalance can affect growth and flowering."},
+    "K_Ca": {"min": 0.5, "max": 2.5, "warning": "High K relative to Ca can aggravate Ca uptake problems."},
+    "K_Mg": {"min": 1, "max": 6, "warning": "High K relative to Mg can aggravate Mg uptake problems."},
+    "P_Zn": {"min": 100, "max": 2500, "warning": "Excess P relative to Zn can induce Zn deficiency."}
+  }
+}
