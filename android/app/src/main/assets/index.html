@@ -48,7 +48,7 @@
   <div class="card">
     <div class="grid2">
       <div class="field"><label>Элемент</label><select id="targetElement"><option value="n">N</option><option value="p">P₂O₅</option><option value="k">K₂O</option></select></div>
-      <div class="field"><label>Цель, ppm</label><input id="target" type="number" inputmode="decimal" value="100"></div>
+      <div class="field"><label>Цель, ppm</label><input id="targetPpm" type="number" inputmode="decimal" value="100"></div>
     </div>
     <div class="muted">Проценты берутся из вкладки «Раствор».</div>
   </div>
@@ -58,7 +58,7 @@
 <section id="area" class="page">
   <div class="card">
     <div class="grid2">
-      <div class="field"><label>Площадь, м²</label><input id="area" type="number" inputmode="decimal" value="10"></div>
+      <div class="field"><label>Площадь, м²</label><input id="areaSize" type="number" inputmode="decimal" value="10"></div>
       <div class="field"><label>Норма, г/м²</label><input id="rate" type="number" inputmode="decimal" value="20"></div>
     </div>
     <div class="field"><label>Раствор, л/м²</label><input id="waterRate" type="number" inputmode="decimal" value="1"></div>
@@ -89,11 +89,11 @@ function calculate(){
   $('ppmP').textContent=fmt(ppmP)+' / '+fmt(ppmP*.4364)+' ppm';
   $('ppmK').textContent=fmt(ppmK)+' / '+fmt(ppmK*.8302)+' ppm';
   $('ec').textContent=fmt((ppmN+ppmP+ppmK)/700,2)+' мСм/см';
-  const targetEl=$('targetElement').value,target=Math.max(0,num('target')),pctValue=v[targetEl];
+  const targetEl=$('targetElement').value,target=Math.max(0,num('targetPpm')),pctValue=v[targetEl];
   const need=pctValue>0?target/(pctValue*10):null;
   $('needDose').textContent=need===null?'0% элемента':fmt(need)+' г/л';
   $('needGrams').textContent=need===null?'Выберите удобрение с выбранным элементом':'≈ '+fmt(need*vol)+' г на '+fmt(vol)+' л';
-  const area=Math.max(0,num('area')),rate=Math.max(0,num('rate')),water=Math.max(0,num('waterRate'));
+  const area=Math.max(0,num('areaSize')),rate=Math.max(0,num('rate')),water=Math.max(0,num('waterRate'));
   const fert=rate*area,solution=area*water,areaDose=solution>0?fert/solution:null;
   $('fertTotal').textContent=fmt(fert/1000)+' кг';
   $('solution').textContent=fmt(solution)+' л';
