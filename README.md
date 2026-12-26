@@ -32,3 +32,11 @@ On Omalauncher, open the app drawer and launch **NPK calculator**.
 ## Disclaimer
 
 Calculated values are estimates. Always verify fertilizer labels, local water analysis and crop requirements before use.
+
+## Android APK
+
+The repository includes an Android WebView application in `android/`.
+
+- The APK is built automatically by GitHub Actions for every push to `main`.
+- Download the latest debug APK from the repository's Actions artifacts or Android release.
+- The signed/public Play Store release will require a release keystore and Play Console credentials.
