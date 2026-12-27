@@ -1,4 +1,5 @@
 app"npk"{
+requires { pacman: [] }
 meta{
 owl:33
 description:"Fertilizer calculator with NPK label parsing, micronutrients, tank mix, target ppm, area rates and stock dilution."
@@ -33,13 +34,15 @@ tabArea:"area"
 tabDilute:"stock"
 formula:"formula N–P–K %"
 productName:"fertilizer name / label"
-parseNpk:"read NPK"
-searchNpk:"search web"
+lookupNpk:"find NPK"
 parsedNpk:"NPK values applied"
+databaseLoaded:"loaded from supplied database"
+databaseChoose:"choose a product"
+databaseEmpty:"not in local database"
+manufacturerRate:"official manufacturer rate"
+manufacturerRateNote:"Product-page guidance is not a crop/medium-specific schedule. Check your bottle label; ml/L is not g/L."
+officialSource:"official source"
 parseMissing:"no N–P–K triple found"
-searching:"searching product composition…"
-searchFound:"composition found on the web"
-searchMissing:"composition not found; enter it from the label"
 parseInvalid:"NPK values must be between 0 and 100%"
 nLabel:"N %"
 pLabel:"P₂O₅ %"
@@ -77,7 +80,29 @@ ecApprox:"≈ EC"
 ecUnit:"mS/cm"
 ecHint:"rough estimate; 700 ppm scale; source water excluded"
 targetPpm:"target nutrient ppm"
-targetPpmHint:"Dose uses the selected label percentage. Set a crop-specific target, then check all nutrients: unbalanced formulas can add much more of the others."
+targetPpmHint:"Dose uses the selected label percentage. Check all nutrients: unbalanced formulas can add much more of the others."
+targetMedium:"growing medium"
+mediumSoil:"soil"
+mediumCoco:"coco"
+mediumHydro:"hydro"
+targetStage:"growth stage"
+stageSeedling:"seedling"
+stageVegetative:"vegetative"
+stageFlowering:"flowering"
+profileNoData:"No source-backed target is available for this medium and stage. For soil, use the product label and a soil test; solution ppm is not a substitute."
+profileVeg:"Perlite/rockwool drip study: N 160–200 mg/L; elemental P 30 mg/L; elemental K 60 mg/L. Converted to label oxides below."
+profileFlower:"DWC study: modeled yield optima N 194 mg/L and elemental P 59 mg/L. No K optimum was detected in the tested range."
+profileNveg:"160–200 ppm"
+profilePveg:"≈69 ppm P₂O₅"
+profileKveg:"≈72 ppm K₂O"
+profileNflower:"≈194 ppm"
+profilePflower:"≈135 ppm P₂O₅"
+profileKflower:"no optimum (≈72–410 ppm K₂O tested)"
+profileUseMidpoint:"N range midpoint (180 ppm) is used"
+profileCaution:"Research results, not universal prescriptions. Cultivar, water, environment and product labels matter."
+profileSourceVeg:"Source: Kpai et al., 2024"
+profileSourceFlower:"Source: Bevan et al., 2021"
+databaseLimit:"The supplied catalog contains NPK only. A few manufacturer rates are linked separately; missing rates and micronutrient values are not inferred."
 targetMissing:"This fertilizer has 0% of the selected nutrient."
 needDose:"needed dose"
 needGrams:"for this tank"
@@ -92,12 +117,11 @@ lPerM2:"L/m²"
 solutionTotal:"total solution"
 doseFromArea:"calculated concentration"
 productGuide:"fertilizer recommendation"
-searchGuide:"search web"
 guideDose:"recommended dose"
 saveGuide:"save reminder"
 guideSaved:"saved"
-guideEmpty:"Search the product online, verify its label, then save its recommended g/L here."
-guideNote:"Web guidance varies by crop and application method; verify the official label."
+guideEmpty:"Enter the product's label dose here and save it as a reminder."
+guideNote:"Dose varies by crop and application method; verify the official label."
 guideInvalid:"Enter a product name and a positive g/L dose."
 clearGuide:"remove"
 perArea:"nutrients on area"
@@ -112,7 +136,7 @@ workConc:"working g/L"
 ratio:"dilution"
 mlUnit:"ml"
 help:"help"
-helpBody:"Bag labels list N as elemental nitrogen, P as P₂O₅ and K as K₂O. Elemental P ≈ P₂O₅ × 0.436, K ≈ K₂O × 0.830. Dose: 1 g/L of an X% nutrient gives X×10 ppm of that nutrient. Micronutrients are entered as the percentages printed on the label. Enter a product name (for example, Yara Gelb or Athena PK) and tap search: the calculator looks up the composition on the web and applies it. Search results are not guaranteed; verify values against the official label. EC is only a rough estimate (700 ppm ≈ 1 mS/cm); a meter is better."
+helpBody:"Bag labels list N as elemental nitrogen, P as P₂O₅ and K as K₂O. Elemental P ≈ P₂O₅ × 0.436, K ≈ K₂O × 0.830. Dose: 1 g/L of an X% nutrient gives X×10 ppm of that nutrient. Micronutrients are entered as the percentages printed on the label. Use the supplied 300-product database for NPK lookup; entries not in it can be entered manually. Verify any composition against the official label. EC is only a rough estimate (700 ppm ≈ 1 mS/cm); a meter is better."
 tipMix:"enter formula and dose · get grams and ppm"
 tipTarget:"set a target N, P₂O₅ or K₂O ppm · get grams to dissolve"
 tipArea:"soil or garden · rate × area"
@@ -132,13 +156,15 @@ tabArea:"площадь"
 tabDilute:"маточный"
 formula:"формула N–P–K %"
 productName:"название / этикетка удобрения"
-parseNpk:"разобрать НПК"
-searchNpk:"найти в интернете"
+lookupNpk:"найти НПК"
 parsedNpk:"НПК подставлены"
+databaseLoaded:"загружено из предоставленной базы"
+databaseChoose:"выберите удобрение"
+databaseEmpty:"в базе не найдено"
+manufacturerRate:"норма производителя"
+manufacturerRateNote:"Данные страницы продукта — не норма для конкретной культуры или среды. Сверьте с этикеткой вашей бутылки; мл/л не равны г/л."
+officialSource:"официальный источник"
 parseMissing:"тройка Н–P–K не найдена"
-searching:"ищем состав удобрения…"
-searchFound:"состав найден в интернете"
-searchMissing:"состав не найден; введите данные с этикетки"
 parseInvalid:"значения НПК должны быть от 0 до 100%"
 nLabel:"N %"
 pLabel:"P₂O₅ %"
@@ -176,7 +202,29 @@ ecApprox:"≈ EC"
 ecUnit:"мСм/см"
 ecHint:"грубая оценка по шкале 700; EC воды не учтена"
 targetPpm:"целевой ppm элемента"
-targetPpmHint:"Доза рассчитана по выбранному проценту на этикетке. Задайте цель по культуре и проверьте остальные элементы: несбалансированная формула может дать их намного больше."
+targetPpmHint:"Доза рассчитана по выбранному проценту на этикетке. Проверьте все элементы: несбалансированная формула может дать их намного больше."
+targetMedium:"среда выращивания"
+mediumSoil:"почва"
+mediumCoco:"кокос"
+mediumHydro:"гидропоника"
+targetStage:"стадия роста"
+stageSeedling:"рассада"
+stageVegetative:"вегетация"
+stageFlowering:"цветение"
+profileNoData:"Для этой среды и стадии нет подтверждённой нормы. Для почвы ориентируйтесь на этикетку и анализ грунта; ppm раствора их не заменяют."
+profileVeg:"Исследование капельного питания на перлите/минвате: N 160–200 мг/л; элементарный P 30 мг/л; элементарный K 60 мг/л. Ниже значения пересчитаны в оксидную форму с этикеток."
+profileFlower:"Исследование DWC: расчётный оптимум урожая — N 194 мг/л и элементарный P 59 мг/л. Оптимум K в испытанном диапазоне не выявлен."
+profileNveg:"160–200 ppm"
+profilePveg:"≈69 ppm P₂O₅"
+profileKveg:"≈72 ppm K₂O"
+profileNflower:"≈194 ppm"
+profilePflower:"≈135 ppm P₂O₅"
+profileKflower:"оптимум не найден (тест ≈72–410 ppm K₂O)"
+profileUseMidpoint:"для N используется середина диапазона — 180 ppm"
+profileCaution:"Результаты исследований — не универсальная норма. Важны сорт, вода, условия и этикетка удобрения."
+profileSourceVeg:"Источник: Kpai et al., 2024"
+profileSourceFlower:"Источник: Bevan et al., 2021"
+databaseLimit:"В предоставленной базе есть только NPK. Отдельно приведены ссылки на несколько норм производителя; недостающие нормы и микроэлементы не додумывались."
 targetMissing:"В этом удобрении выбранного элемента нет (0%)."
 needDose:"нужная доза"
 needGrams:"на этот бак"
@@ -191,11 +239,10 @@ lPerM2:"л/м²"
 solutionTotal:"общий объём раствора"
 doseFromArea:"расчётная концентрация"
 productGuide:"рекомендация по удобрению"
-searchGuide:"найти в интернете"
 guideDose:"норма, г/л"
 saveGuide:"сохранить напоминание"
 guideSaved:"сохранено"
-guideEmpty:"Найдите норму удобрения в интернете, проверьте этикетку и сохраните значение в г/л."
+guideEmpty:"Введите норму с этикетки удобрения и сохраните её как напоминание."
 guideNote:"Нормы зависят от культуры и способа внесения; проверьте официальную этикетку."
 guideInvalid:"Введите название удобрения и положительную норму в г/л."
 clearGuide:"удалить"
@@ -211,7 +258,7 @@ workConc:"рабочий г/л"
 ratio:"разведение"
 mlUnit:"мл"
 help:"справка"
-helpBody:"На этикетке N — элементарный азот, P — P₂O₅, K — K₂O. Элементный P ≈ P₂O₅ × 0,436, K ≈ K₂O × 0,830. Доза: 1 г/л вещества с X% даёт X×10 ppm этого питательного. Микроэлементы вводятся в процентах с этикетки. Введите название удобрения (например, Yara Gelb или Athena PK) и нажмите поиск: калькулятор найдёт состав в интернете и подставит его. Результат поиска не гарантирован; проверьте значения по официальной этикетке. EC — грубая оценка (700 ppm ≈ 1 мСм/см); лучше мерить прибором."
+helpBody:"На этикетке N — элементарный азот, P — P₂O₅, K — K₂O. Элементный P ≈ P₂O₅ × 0,436, K ≈ K₂O × 0,830. Доза: 1 г/л вещества с X% даёт X×10 ppm этого питательного. Микроэлементы вводятся в процентах с этикетки. Для поиска НПК используйте предоставленную базу из 300 позиций; отсутствующие значения можно ввести вручную. Сверяйте состав с официальной этикеткой. EC — грубая оценка (700 ppm ≈ 1 мСм/см); лучше мерить прибором."
 tipMix:"формула и доза · граммы и ppm"
 tipTarget:"цель N, P₂O₅ или K₂O в ppm · расчёт граммов"
 tipArea:"почва или грядка · норма × площадь"
@@ -235,57 +282,7 @@ state moTxt="0"persist
 state znTxt="0"persist
 state productNameTxt=""persist
 state parseStatus=""
-state microTraceFound=false persist
 state editingMicronutrients=false
-state searchQuery=null
-source webComposition=http(searchQuery==null?null:"https://html.duckduckgo.com/html/?q=${enc(searchQuery + " fertilizer composition NPK micronutrients")}")timeout 20s status
-on webComposition{
-if searchQuery!=null{
-if value!=null&&value.ok&&value.out!=null{
-let text=upper(value.out)
-let formula=match(text,"(?:^|[^0-9])([0-9]+(?:[.,][0-9]+)?)\\s*[-/–—:]\\s*([0-9]+(?:[.,][0-9]+)?)\\s*[-/–—:]\\s*([0-9]+(?:[.,][0-9]+)?)")
-if formula==null{
-microTraceFound=false
-parseStatus="missing"
-}else{
-let pn=num(replace(formula[0],",","."),-1)
-let pp=num(replace(formula[1],",","."),-1)
-let pk=num(replace(formula[2],",","."),-1)
-if pn>=0&&pn<=100&&pp>=0&&pp<=100&&pk>=0&&pk<=100{
-nTxt="${pn}"
-pTxt="${pp}"
-kTxt="${pk}"
-let mb=match(text,"(?:BORON|[ (]B[ )])[^0-9]{0,25}([0-9]+(?:[.,][0-9]+)?)")
-let mcu=match(text,"(?:COPPER|[ (]CU[ )])[^0-9]{0,25}([0-9]+(?:[.,][0-9]+)?)")
-let mfe=match(text,"(?:IRON|[ (]FE[ )])[^0-9]{0,25}([0-9]+(?:[.,][0-9]+)?)")
-let mmn=match(text,"(?:MANGANESE|[ (]MN[ )])[^0-9]{0,25}([0-9]+(?:[.,][0-9]+)?)")
-let mimo=match(text,"(?:MOLYBDENUM|[ (]MO[ )])[^0-9]{0,25}([0-9]+(?:[.,][0-9]+)?)")
-let mzn=match(text,"(?:ZINC|[ (]ZN[ )])[^0-9]{0,25}([0-9]+(?:[.,][0-9]+)?)")
-let traceGlobal=match(text,"(?:TRACE ELEMENTS|MICRONUTRIENTS[^0-9]{0,100}TRACE|СЛЕДЫ|СЛЕДОВ)")
-let tb=match(text,"(?:BORON|[ (]B[ )])[^0-9]{0,80}(?:TRACE|TRACES|СЛЕД)")
-let tcu=match(text,"(?:COPPER|[ (]CU[ )])[^0-9]{0,80}(?:TRACE|TRACES|СЛЕД)")
-let tfe=match(text,"(?:IRON|[ (]FE[ )])[^0-9]{0,80}(?:TRACE|TRACES|СЛЕД)")
-let tmn=match(text,"(?:MANGANESE|[ (]MN[ )])[^0-9]{0,80}(?:TRACE|TRACES|СЛЕД)")
-let tmo=match(text,"(?:MOLYBDENUM|[ (]MO[ )])[^0-9]{0,80}(?:TRACE|TRACES|СЛЕД)")
-let tzn=match(text,"(?:ZINC|[ (]ZN[ )])[^0-9]{0,80}(?:TRACE|TRACES|СЛЕД)")
-bTxt=mb==null?(tb==null&&traceGlobal==null?"0":"trace"):replace(mb[0],",",".")
-cuTxt=mcu==null?(tcu==null&&traceGlobal==null?"0":"trace"):replace(mcu[0],",",".")
-feTxt=mfe==null?(tfe==null&&traceGlobal==null?"0":"trace"):replace(mfe[0],",",".")
-mnTxt=mmn==null?(tmn==null&&traceGlobal==null?"0":"trace"):replace(mmn[0],",",".")
-moTxt=mimo==null?(tmo==null&&traceGlobal==null?"0":"trace"):replace(mimo[0],",",".")
-znTxt=mzn==null?(tzn==null&&traceGlobal==null?"0":"trace"):replace(mzn[0],",",".")
-microTraceFound=traceGlobal!=null||tb!=null||tcu!=null||tfe!=null||tmn!=null||tmo!=null||tzn!=null
-preset="custom"
-parseStatus="search-ok"
-}else{
-parseStatus="invalid"
-}
-}
-}else{
-parseStatus="missing"
-}
-}
-}
 state preset="20-20-20"persist
 state presetList=[
 {id:"20-20-20",name:"20-20-20",n:20,p:20,k:20,b:0,cu:0,fe:0,mn:0,mo:0,zn:0},
@@ -324,6 +321,8 @@ doseSchema=1
 }
 state targetElement="n"persist
 state targetTxt="100"persist
+state targetMedium="hydro"persist
+state targetStage="vegetative"persist
 state targetSchema=0 persist
 when targetSchema<1{
 targetElement="n"
@@ -332,6 +331,12 @@ targetSchema=1
 }
 when targetElement!="n"&&targetElement!="p"&&targetElement!="k"{
 targetElement="n"
+}
+when targetMedium!="soil"&&targetMedium!="coco"&&targetMedium!="hydro"{
+targetMedium="hydro"
+}
+when targetStage!="seedling"&&targetStage!="vegetative"&&targetStage!="flowering"{
+targetStage="vegetative"
 }
 state areaMode="m2"persist
 state areaTxt="10"persist
@@ -345,6 +350,313 @@ state guideStatus=""
 state stockTxt="100"persist
 state workVolTxt="10"persist
 state workDoseTxt="1"persist
+state dbSearchTxt=""
+state dbSearchOpen=false
+let fertilizerDb=lines("""BioBizz Bio-Grow|4|3|6
+BioBizz Bio-Bloom|2|7|4
+BioBizz Fish-Mix|5|1|4
+BioBizz Top-Max|0.1|0.01|0.1
+BioBizz Root-Juice|0.1|0.1|0.1
+BioBizz Alg-A-Mic|0.2|0.2|0.2
+BioBizz Acti-Vera|0.2|0.2|0.2
+BioBizz Bio-Heaven|1.2|0.1|0.1
+BioBizz Calmag|0|0|0
+Canna Terra Vega|3|1|3
+Canna Terra Flores|2|2|4
+Canna Coco A|4|0|1
+Canna Coco B|0|4|2
+Canna Aqua Vega A|5|0|3
+Canna Aqua Vega B|0|3|4
+Canna Aqua Flores A|4|0|4
+Canna Aqua Flores B|0|4|7
+Canna Hydro Vega A|5|0|2
+Canna Hydro Vega B|0|3|4
+Canna Hydro Flores A|4|0|4
+Canna Hydro Flores B|0|3|8
+Canna PK 13/14|0|13|14
+BioCanna Bio Vega|2|1|5
+BioCanna Bio Flores|2|2|5
+Plagron Terra Grow|3|1|3
+Plagron Terra Bloom|2|2|4
+Plagron Alga Grow|4|2|4
+Plagron Alga Bloom|3|2|5
+Plagron Cocos A|4|0|1
+Plagron Cocos B|1|4|2
+Plagron Hydro A|3|0|1
+Plagron Hydro B|1|3|6
+Plagron Green Sensation|0|9|10
+Plagron PK 13-14|0|13|14
+Plagron Power Roots|0|0|2
+Plagron Sugar Royal|9|0|0
+HESI TNT Complex|3|2|3
+HESI Bloom Complex|3|3|4
+HESI Phosphorus Plus|0|7|5
+HESI Coco|3|4|5
+HESI Hydro Growth|3|2|4
+HESI Hydro Bloom|3|4|5
+HESI PK 13/14|0|13|14
+HESI Boost|0|1|1
+Terra Aquatica TriPart Grow|3|1|6
+Terra Aquatica TriPart Bloom|0|5|4
+Terra Aquatica TriPart Micro|5|0|1
+Terra Aquatica NovaMax Grow|7|4|10
+Terra Aquatica NovaMax Bloom|4|8|7
+Terra Aquatica DualPart Grow|3|1|6
+Terra Aquatica DualPart Bloom|1|5|6
+Terra Aquatica DualPart Coco Grow|4|0|5
+Terra Aquatica DualPart Coco Bloom|1|6|4
+Terra Aquatica FinalPart|0|6|5
+Terra Aquatica Pro Organic Grow|3|1|6
+Terra Aquatica Pro Organic Bloom|2|3|4
+Advanced Nutrients pH Perfect Grow|1|0|4
+Advanced Nutrients pH Perfect Micro|2|0|0
+Advanced Nutrients pH Perfect Bloom|1|3|4
+Advanced Nutrients Sensi Grow A|3|0|0
+Advanced Nutrients Sensi Grow B|1|2|6
+Advanced Nutrients Sensi Bloom A|3|0|0
+Advanced Nutrients Sensi Bloom B|2|4|8
+Advanced Nutrients Connoisseur Grow A|4|0|0
+Advanced Nutrients Connoisseur Grow B|1|2|7
+Advanced Nutrients Connoisseur Bloom A|3|0|0
+Advanced Nutrients Connoisseur Bloom B|2|4|10
+Advanced Nutrients Big Bud|0|1|3
+Advanced Nutrients Overdrive|1|5|4
+Advanced Nutrients B-52|2|1|4
+Advanced Nutrients Bud Candy|0|0|1
+Athena Pro Core|14|0|0
+Athena Pro Grow|2|8|20
+Athena Pro Bloom|0|12|24
+Athena Blended Grow A|4|0|1
+Athena Blended Grow B|1|3|5
+Athena Blended Bloom A|4|0|5
+Athena Blended Bloom B|0.7|6|5
+Athena Blended PK|0|4|5
+Athena Balance|0|0|2
+Green House Feeding Grow|24|6|12
+Green House Feeding Short Flowering|16|6|26
+Green House Feeding Hybrids|15|7|22
+Green House Feeding Long Flowering|18|12|18
+Green House Feeding Booster PK+|0|30|27
+Green House BioGrow|7|2|4
+Green House BioBloom|4|9|9
+Mills Basis A|3|0|1
+Mills Basis B|0|4|3
+Mills Vitalize|0|0|2
+Mills C4|0.5|4|3
+Mills Ultimate PK|0|7|6
+Atami B'cuzz Coco A|5|0|5
+Atami B'cuzz Coco B|0|4|6
+Atami Bloombastic|0|14|15
+Aptus All-in-One Liquid|6|7|12
+Aptus All-in-One Pellet|5|7|12
+Aptus Super-PK|0|20|23
+BioTabs Startrex|3|1|2
+BioTabs PK Booster Compost Tea|2|5|8
+FoxFarm Grow Big (Soil)|6|4|4
+FoxFarm Grow Big (Hydro)|3|2|6
+FoxFarm Tiger Bloom|2|8|4
+FoxFarm Big Bloom|0.01|0.3|0.7
+FoxFarm Cultivation Nation Grow|2|1|6
+FoxFarm Cultivation Nation Micro|5|0|1
+FoxFarm Cultivation Nation Bloom|0|5|4
+FoxFarm Open Sesame|5|45|19
+FoxFarm Beastie Bloomz|0|50|30
+FoxFarm Cha Ching|9|50|10
+Botanicare Pure Blend Pro Grow|3|2|4
+Botanicare Pure Blend Pro Bloom (Soil)|1|4|5
+Botanicare Pure Blend Pro Bloom (Hydro)|2|3|5
+Botanicare CNS17 Grow|3|1|2
+Botanicare CNS17 Bloom|2|2|3
+Botanicare CNS17 Ripe|1|5|4
+Botanicare Kind Base|4|0|0
+Botanicare Kind Grow|2|2|4
+Botanicare Kind Bloom|2|6|6
+Botanicare Cal-Mag Plus|2|0|0
+Botanicare Hydroplex|0|10|6
+Botanicare Liquid Karma|0.1|0.1|0.5
+House & Garden Aqua Flakes A|3|0|3
+House & Garden Aqua Flakes B|1|3|6
+House & Garden Cocos A|4|0|3
+House & Garden Cocos B|1|3|6
+House & Garden Soil A|4|0|3
+House & Garden Soil B|1|3|5
+House & Garden Top Shooter|0|10|9
+House & Garden Bud-XL|0.4|0|0.2
+House & Garden Multi Zen|0.4|0.3|0.4
+Metrop MR1|10|40|20
+Metrop MR2|10|20|40
+Metrop Calgreen|15|0|0
+Metrop AminoXtrem|0.8|0.3|0.3
+Metrop Root+|0.5|0|0
+BAC Organic Grow|6|2|3
+BAC Organic Bloom|6|2|4
+BAC Organic PK Booster|0|6|7
+BAC Hydro Grow A|4|0|2
+BAC Hydro Grow B|1|3|5
+BAC Hydro Bloom A|4|0|2
+BAC Hydro Bloom B|1|3|5
+BAC Coco Grow A|4|0|2
+BAC Coco Grow B|1|3|5
+BAC Coco Bloom A|4|0|2
+BAC Coco Bloom B|1|3|5
+BAC Fast Food Mineral|5|3|5
+BAC Fast Food Organic|5|2|5
+Gold Label Soil A|4|0|2
+Gold Label Soil B|1|3|6
+Gold Label Coco A|4|0|2
+Gold Label Coco B|1|3|6
+Gold Label Hydro A|4|0|2
+Gold Label Hydro B|1|3|6
+Gold Label Ultra PK|0|13|14
+Cyco Grow A|2|0|0
+Cyco Grow B|2|2|6
+Cyco Bloom A|3|0|1
+Cyco Bloom B|1|5|6
+Cyco Potash Plus|0|4|6
+Cyco Swell|1|5|3
+Cyco Supa Stiky|0|0|1
+Remo Grow|2|3|5
+Remo Micro|3|0|1
+Remo Bloom|1|4|6
+Remo AstroFlower|1|6|11
+Remo VeloKelp|1|1|1
+Remo MagNifiCal|3|0|0
+Remo Nature's Candy|0|0|1
+Emerald Harvest Grow|2|1|6
+Emerald Harvest Micro|5|0|1
+Emerald Harvest Bloom|0|5|4
+Emerald Harvest Cali Pro Grow A|3|0|1
+Emerald Harvest Cali Pro Grow B|1|3|5
+Emerald Harvest Cali Pro Bloom A|3|0|1
+Emerald Harvest Cali Pro Bloom B|1|4|6
+Emerald Harvest King Kola|0.3|2|3
+Emerald Harvest Emerald Goddess|2|1|4
+Emerald Harvest Honey Chome|0.5|0.5|1
+GH MaxiGro|10|5|14
+GH MaxiBloom|5|15|14
+GH FloraNova Grow|7|4|10
+GH FloraNova Bloom|4|8|7
+GH KoolBloom Liquid|0|10|10
+GH Dry KoolBloom|2|45|28
+GH Armor Si|0|0|4
+GH CALiMAGic|1|0|0
+GO BioThrive Grow|4|3|3
+GO BioThrive Bloom|2|4|4
+GO BioBud|0.5|0|1
+Medusa's Magic|2|5|2
+Gaia Mania|1|5|1
+Zeus Juice|0.1|0.2|0.5
+Athena's Aminas|0.5|0|0
+Demeter's Destiny|0|0|0.5
+Herculean Harvest|0|6|0
+Bloom Khaos|0|0|0.1
+Pegasus Potion|4|0|0
+Olympus Up|0|0|0
+Roots Organics Buddha Grow|2|0.25|1.5
+Roots Organics Buddha Bloom|0.5|2|1.5
+Roots Organics Surge|2|2|0.5
+Roots Organics Trinity|0.25|0|1
+Roots Organics HP2|0|4|0
+Roots Organics HPK|0|4|3
+Roots Organics Terp Tea Grow|7|1|1
+Roots Organics Terp Tea Bloom|3|7|4
+Roots Organics Terp Tea Bloom Booster|0.5|6|18
+Jack's 321 Part A|5|12|26
+Jack's Part B (Calcium Nitrate)|15|0|0
+Jack's Clone|15|6|17
+Jack's Bloom|10|30|20
+Jack's Finish|7|15|30
+Jack's Tap|15|5|20
+Jack's RO|15|4|16
+MasterBlend Tomato Formula|4|18|38
+Peters Professional Grow-Mix|21|7|21
+Peters Professional Blossom Booster|10|30|20
+Peters Professional Allrounder|20|20|20
+Haifa VitaPhos-K|4|31|49
+Haifa Poly-Feed Sonate|15|5|30
+Haifa Poly-Feed Bonus|13|2|44
+Haifa Multi-K|13|0|46
+Haifa MAP|12|61|0
+Haifa MKP|0|52|34
+YaraTera Kristalon Yellow|13|40|13
+YaraTera Kristalon Red|12|12|36
+YaraTera Kristalon Blue|19|6|20
+YaraTera Kristalon Orange|6|12|36
+YaraTera Kristalon Brown|3|11|38
+YaraTera Calcinit|15.5|0|0
+Hakaphos Blau|15|10|15
+Hakaphos Rot|8|12|24
+Hakaphos Soft Spezial|16|8|22
+Hakaphos Soft Ultra|18|8|18
+Hakaphos Basis 5|5|20|30
+Shogun Samurai Hydro Grow A|3|0|0
+Shogun Samurai Hydro Grow B|1|4|6
+Shogun Samurai Hydro Bloom A|3|0|0
+Shogun Samurai Hydro Bloom B|1|4|6
+Shogun Samurai Coco A|4|0|0
+Shogun Samurai Coco B|1|4|5
+Shogun PK Warrior 9/18|0|9|18
+Shogun Sumo Active Boost|0|1|2
+Growth Technology Ionic Grow|3|1|5
+Growth Technology Ionic Bloom|2|2|5
+Growth Technology Ionic PK Boost|0|14|15
+Growth Technology Formulex|2.4|0.9|3.4
+Bionova Soil Supermix|6|3|6
+Bionova Hydro Supermix|6|3|6
+Bionova Coco Forte A|8|0|4
+Bionova Coco Forte B|0|6|12
+Bionova PK 13-14|0|13|14
+Bionova Veganics Grow|3|2|4
+Bionova Veganics Bloom|2|2|5
+FloraFlex V1|14|0|4
+FloraFlex V2|6|17|25
+FloraFlex B1|14|0|22
+FloraFlex B2|0|28|18
+FloraFlex Full Tilt|0|47|35
+CropSalt Veg A|14|0|0
+CropSalt Veg B|5|10|27
+CropSalt Bloom A|15|0|0
+CropSalt Bloom B|0|11|28
+CropSalt Cake|0|0|0
+Heavy 16 Veg A|4|0|0
+Heavy 16 Veg B|1|4|5
+Heavy 16 Bud A|3|0|0
+Heavy 16 Bud B|1|3|6
+Heavy 16 Fire|0|14|15
+Front Row Ag Part A|14|0|0
+Front Row Ag Part B|0|14|24
+Front Row Ag Bloom|0|23|26
+Gaia Green All Purpose|4|4|4
+Gaia Green Power Bloom|2|8|4
+Gaia Green Glacial Rock Dust|0|0|0
+Dr. Earth Home Grown|4|6|3
+Dr. Earth Flower Girl|3|9|4
+Down To Earth Bio-Live|5|4|2
+Down To Earth Rose & Flower Mix|4|8|4
+Down To Earth Bat Guano (High P)|0|7|0
+Down To Earth Seabird Guano|0|11|0
+Down To Earth Kelp Meal|1|0.1|2
+Down To Earth Blood Meal|12|0|0
+Down To Earth Bone Meal|3|15|0
+Down To Earth Langbeinite|0|0|22
+Down To Earth Alfalfa Meal|2.5|0.5|2.5
+Compo Complete Pflanzendünger|6|4|6
+Compo Bio Blumendünger|3|1|5
+Compo Bio Tomatendünger|3|1|5
+Compo Guano Blumendünger|4|5|6
+Compo Grow Organic Growth|4|3|6
+Compo Grow Organic Bloom|3|4|5
+CUXIN DCM Grün- & Zimmerpflanzen|3|2|5
+CUXIN DCM Orgasan|6|6|9
+420 Flow Grow|4|2|4
+420 Flow Bloom|2|4|6
+Sensi / Hesi SuperVit|0|0|0
+Guanokalong Powder (Bat Guano)|1|10|1""")
+let manufacturerRates=lines("""BioBizz Bio-Bloom|2-4 ml/L (watering)|https://biobizz.com/products/bio-bloom
+BioBizz Top-Max|1-4 ml/L (increase gradually)|https://biobizz.com/products/top-max
+BioBizz Acti-Vera|5 ml/L (watering); 1-2 ml/L (foliar)|https://biobizz.com/products/acti-vera""")
+let productRate=manufacturerRates.find(item=>lower(split(item,"|")[0])==lower(trim(productNameTxt)))
+let dbMatches=dbSearchTxt!=""?rank(fertilizerDb,dbSearchTxt).take(6):[]
 let nPct=clamp(num(nTxt,0),0,100)
 let pPct=clamp(num(pTxt,0),0,100)
 let kPct=clamp(num(kTxt,0),0,100)
@@ -456,6 +768,55 @@ style:small
 bold:true
 align:center
 color:targetElement==id?background:foreground
+}
+}
+}
+component TargetMedium(id,label){
+Box{
+weight:1
+padding:[8,6]
+radius:8*corners
+background:targetMedium==id?accent:alpha(foreground,0.08)
+align:center
+onTap:{haptic("light");targetMedium=id}
+Text{
+text:label
+style:small
+bold:true
+align:center
+color:targetMedium==id?background:foreground
+}
+}
+}
+component TargetStage(id,label){
+Box{
+weight:1
+padding:[8,6]
+radius:8*corners
+background:targetStage==id?accent:alpha(foreground,0.08)
+align:center
+onTap:{haptic("light");targetStage=id}
+Text{
+text:label
+style:small
+bold:true
+align:center
+color:targetStage==id?background:foreground
+}
+}
+}
+component TargetReference(label,value,element,inputValue){
+Box{
+weight:1
+padding:[8,6]
+radius:8*corners
+background:alpha(foreground,0.08)
+align:center
+onTap:{targetElement=element;targetTxt=inputValue}
+Column{
+gap:2
+Text{text:label;style:small;color:muted;align:center}
+Text{text:value;style:small;bold:true;color:accent;align:center}
 }
 }
 }
@@ -644,6 +1005,7 @@ Column{
 gap:8;fill:width;padding:12;radius:12*corners
 background:panelBg;border:1;borderColor:panelBorder
 Text{text:str.helpBody;style:body}
+Text{text:str.databaseLimit;style:small;color:muted}
 }
 }else{
 Column{
@@ -669,38 +1031,43 @@ Input{
 text:productNameTxt
 placeholder:str.productName
 underline:false
-onChange:{productNameTxt=value;parseStatus="";searchQuery=null}
+onChange:{productNameTxt=value;parseStatus="";dbSearchOpen=false}
 }
 }
 Box{
-width:len(str.searchNpk)*9+28
-padding:[10,8]
-radius:8*corners
-background:alpha(accent,0.18)
-align:center
-onTap:{
-haptic("light")
-if trim(productNameTxt)==""{
-parseStatus="missing"
-}else{
-parseStatus="searching"
-microTraceFound=false
-searchQuery=trim(productNameTxt)
-}
-}
-Text{text:str.searchNpk;style:small;bold:true;align:center;color:accent}
-}
-Box{
-width:len(str.parseNpk)*9+28
+width:len(str.lookupNpk)*9+28
 padding:[10,8]
 radius:8*corners
 background:accent
 align:center
 onTap:{
 haptic("light")
+if trim(productNameTxt)==""{
+parseStatus="missing"
+dbSearchOpen=false
+}else{
+let exact=fertilizerDb.find(item=>lower(split(item,"|")[0])==lower(trim(productNameTxt)))
+if exact!=null{
+let values=split(exact,"|")
+productNameTxt=values[0]
+nTxt=values[1]
+pTxt=values[2]
+kTxt=values[3]
+bTxt="0"
+cuTxt="0"
+feTxt="0"
+mnTxt="0"
+moTxt="0"
+znTxt="0"
+preset="custom"
+parseStatus="database"
+dbSearchOpen=false
+}else{
 let formula=match(productNameTxt,"(?:^|[^0-9])([0-9]+(?:[.,][0-9]+)?)\\s*[-/–—:]\\s*([0-9]+(?:[.,][0-9]+)?)\\s*[-/–—:]\\s*([0-9]+(?:[.,][0-9]+)?)")
 if formula==null{
-parseStatus="missing"
+dbSearchTxt=trim(productNameTxt)
+dbSearchOpen=true
+parseStatus=""
 }else{
 let pn=num(replace(formula[0],",","."),-1)
 let pp=num(replace(formula[1],",","."),-1)
@@ -711,19 +1078,81 @@ pTxt="${pp}"
 kTxt="${pk}"
 preset="custom"
 parseStatus="ok"
+dbSearchOpen=false
 }else{
 parseStatus="invalid"
+dbSearchOpen=false
 }
 }
 }
-Text{text:str.parseNpk;style:small;bold:true;align:center;color:background}
+}
+}
+Text{text:str.lookupNpk;style:small;bold:true;align:center;color:background}
+}
+}
+if dbSearchOpen{
+Column{
+gap:4
+if len(dbMatches)==0{
+Text{text:str.databaseEmpty;style:small;color:muted}
+}else{
+Text{text:str.databaseChoose;style:small;color:muted}
+for candidate in dbMatches{
+let values=split(candidate,"|")
+Box{
+fill:width
+padding:[8,6]
+radius:8*corners
+background:alpha(foreground,0.06)
+onTap:{
+productNameTxt=values[0]
+nTxt=values[1]
+pTxt=values[2]
+kTxt=values[3]
+bTxt="0"
+cuTxt="0"
+feTxt="0"
+mnTxt="0"
+moTxt="0"
+znTxt="0"
+preset="custom"
+parseStatus="database"
+dbSearchOpen=false
+}
+Row{
+gap:8
+Text{text:values[0];style:small;weight:1;maxLines:1}
+Text{text:"${values[1]}-${values[2]}-${values[3]}";style:small;color:muted}
+}
+}
+}
+}
+}
+}
+if productRate!=null{
+let rateValues=split(productRate,"|")
+Column{
+gap:4
+fill:width
+padding:8
+radius:8*corners
+background:alpha(accent,0.08)
+Text{text:str.manufacturerRate;style:small;color:accent}
+Text{text:rateValues[1];style:body}
+Text{text:str.manufacturerRateNote;style:small;color:muted}
+Text{
+text:str.officialSource
+style:small
+color:accent
+onTap:{url(rateValues[2])}
+}
 }
 }
 if parseStatus!=""{
 Text{
-text:parseStatus=="ok"?str.parsedNpk:parseStatus=="search-ok"?str.searchFound:parseStatus=="searching"?str.searching:parseStatus=="missing"?str.parseMissing:str.parseInvalid
+text:parseStatus=="database"?str.databaseLoaded:parseStatus=="ok"?str.parsedNpk:parseStatus=="missing"?str.parseMissing:str.parseInvalid
 style:small
-color:parseStatus=="ok"||parseStatus=="search-ok"?green:parseStatus=="searching"?accent:orange
+color:parseStatus=="database"||parseStatus=="ok"?green:orange
 }
 }
 Row{
@@ -740,9 +1169,6 @@ style:small
 color:accent
 onTap:{haptic("light");editingMicronutrients=!editingMicronutrients}
 }
-}
-if microTraceFound{
-Text{text:str.microTrace;style:small;color:orange}
 }
 if editingMicronutrients||bPct>0||cuPct>0||fePct>0||bTxt=="trace"||cuTxt=="trace"||feTxt=="trace"{
 Row{
@@ -1022,6 +1448,59 @@ Text{text:str.tipTarget;style:small;color:muted}
 Column{
 gap:8;fill:width;padding:12;radius:12*corners
 background:panelBg;border:1;borderColor:panelBorder
+Text{text:str.targetMedium;style:label;color:muted}
+Row{
+gap:6
+TargetMedium{id:"soil";label:str.mediumSoil}
+TargetMedium{id:"coco";label:str.mediumCoco}
+TargetMedium{id:"hydro";label:str.mediumHydro}
+}
+Text{text:str.targetStage;style:label;color:muted}
+Row{
+gap:6
+TargetStage{id:"seedling";label:str.stageSeedling}
+TargetStage{id:"vegetative";label:str.stageVegetative}
+TargetStage{id:"flowering";label:str.stageFlowering}
+}
+if targetMedium=="hydro"&&targetStage=="vegetative"{
+Column{
+gap:6
+Text{text:str.profileVeg;style:small;color:muted}
+Row{
+gap:6
+TargetReference{label:str.ppmN;value:str.profileNveg;element:"n";inputValue:"180"}
+TargetReference{label:str.ppmP;value:str.profilePveg;element:"p";inputValue:"69"}
+TargetReference{label:str.ppmK;value:str.profileKveg;element:"k";inputValue:"72"}
+}
+Text{text:str.profileUseMidpoint;style:small;color:muted}
+Text{
+text:str.profileSourceVeg
+style:small
+color:accent
+onTap:{url("https://doi.org/10.3389/fpls.2024.1501484")}
+}
+}
+}else if targetMedium=="hydro"&&targetStage=="flowering"{
+Column{
+gap:6
+Text{text:str.profileFlower;style:small;color:muted}
+Row{
+gap:6
+TargetReference{label:str.ppmN;value:str.profileNflower;element:"n";inputValue:"194"}
+TargetReference{label:str.ppmP;value:str.profilePflower;element:"p";inputValue:"135"}
+}
+Text{text:str.profileKflower;style:small;color:muted}
+Text{
+text:str.profileSourceFlower
+style:small
+color:accent
+onTap:{url("https://doi.org/10.3389/fpls.2021.764103")}
+}
+}
+}else{
+Text{text:str.profileNoData;style:small;color:orange}
+}
+Text{text:str.profileCaution;style:small;color:muted}
 Row{
 gap:6
 TargetElement{id:"n";label:str.ppmN}
@@ -1230,24 +1709,8 @@ Input{
 text:productNameTxt
 placeholder:str.productName
 underline:false
-onChange:{productNameTxt=value;guideStatus=""}
+onChange:{productNameTxt=value;guideStatus="";dbSearchOpen=false;parseStatus=""}
 }
-}
-Box{
-width:len(str.searchGuide)*9+28
-padding:[10,8]
-radius:8*corners
-background:alpha(accent,0.18)
-align:center
-onTap:{
-haptic("light")
-if trim(productNameTxt)==""{
-guideStatus="invalid"
-}else{
-url("https://html.duckduckgo.com/html/?q=${enc(productNameTxt + " fertilizer recommended dosage g/L")}")
-}
-}
-Text{text:str.searchGuide;style:small;bold:true;color:accent}
 }
 }
 Row{
